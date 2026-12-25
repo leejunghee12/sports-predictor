@@ -268,6 +268,7 @@ def games_payload():
             rv["rows"] = [{"start": r["start"], "home_ko": game_ko(r["home"]), "away_ko": game_ko(r["away"]),
                            **{k: r[k] for k in ("score", "actual", "p", "hit")}} for r in rv["rows"][:60]]
         out[c] = {"name": sp.ko, "count": sp.count, "length": sp.length, "unit": sp.unit, "pt": sp.pt, "sets": sp.sets, "starter": sp.starter,
+                  "has_inj": (espn.RAW / f"injuries_{c}.json").exists(),
                   "sd": mdl.sd, "disp": mdl.disp, "through": met[c]["through"], "matches": ps[:80], "metrics": b, "review": rv}
     return out, idle
 
