@@ -5,7 +5,9 @@ import math
 import numpy as np
 import pandas as pd
 
-from .data import TIER2
+from .data import TIER2 as _TIER2
+
+TIER2 = {**_TIER2, "K2": "K1"}
 
 GROUPS = {
     "elo": ["elo_diff"],
@@ -121,6 +123,8 @@ class State:
 def xg_weights(res, before=2010):
     """유효슛·빗나간 슛의 골 환산 계수. 평가 구간과 겹치지 않는 2010년 이전 자료로만 추정."""
     d = res[(res.season < before)].dropna(subset=["hs", "hst", "as_", "ast"])
+    if d.empty:  # 슈팅 기록이 없는 리그. 갱신 때도 골로 대신하므로 이 값은 쓰이지 않는다
+        return 0.21, 0.017
     x = np.r_[np.c_[d.hst, d.hs - d.hst], np.c_[d.ast, d.as_ - d.ast]]
     c = np.linalg.lstsq(x, np.r_[d.hg, d.ag], rcond=None)[0]
     return float(c[0]), float(c[1])

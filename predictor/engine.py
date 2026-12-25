@@ -3,10 +3,12 @@ import numpy as np
 import pandas as pd
 
 from .adjust import TRAVEL_PER_1000KM, simulate
-from .data import LEAGUES
+from .data import LEAGUES as _LEAGUES
 from .features import FEATURES, GROUP_KO, GROUPS
 from .model import REGION
 from .teams import josa, ko
+
+LEAGUES = {**_LEAGUES, "K1": "K리그1"}
 
 
 def form_text(log):

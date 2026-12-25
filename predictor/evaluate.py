@@ -18,8 +18,8 @@ def metrics(p, y):
     return {"n": int(len(y)), "acc": float((p.argmax(1) == y).mean()), "logloss": logloss(p, y), "rps": rps(p, y)}
 
 
-def training_set(f, first=2005):
-    return f[f["div"].isin(LEAGUES) & (f.season >= first)].reset_index(drop=True)
+def training_set(f, first=2005, leagues=LEAGUES):
+    return f[f["div"].isin(leagues) & (f.season >= first)].reset_index(drop=True)
 
 
 def _season(d, s, seed):
@@ -43,8 +43,7 @@ def _season(d, s, seed):
     return s, p, y, odds / odds.sum(1, keepdims=True), b, hit, imp
 
 
-def backtest(f, first_test=2018, seed=0):
-    d = training_set(f)
+def backtest(d, first_test=2018, seed=0):
     runs = Parallel(n_jobs=max(1, (os.cpu_count() or 2) - 1))(
         delayed(_season)(d, s, seed) for s in range(first_test, int(d.season.max()) + 1))
     seasons = [{"season": s, **metrics(p, y), "exact": float(h.mean())} for s, p, y, _, _, h, _ in runs]
@@ -59,6 +58,6 @@ def backtest(f, first_test=2018, seed=0):
     conf = [{"min": t, "n": int((p.max(1) >= t).sum()), "acc": float((p.argmax(1) == y)[p.max(1) >= t].mean())}
             for t in (0.4, 0.5, 0.6, 0.7)]
     return {"model": {**metrics(p, y), "exact": float(h.mean())}, "baseline": metrics(b, y),
-            "same_matches": {"model": metrics(p[ok], y[ok]), "market": metrics(q[ok], y[ok])},
+            "same_matches": {"model": metrics(p[ok], y[ok]), "market": metrics(q[ok], y[ok])} if ok.any() else None,
             "seasons": seasons, "calibration": cal, "confidence": conf,
             "importance": {g: float(np.average([r[6][g] for r in runs], weights=size)) for g in GROUPS}}

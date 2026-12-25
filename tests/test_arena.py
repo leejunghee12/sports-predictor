@@ -25,28 +25,28 @@ def custom(tmp_path, monkeypatch):
     monkeypatch.setattr(espn, "CUSTOM", tmp_path)
     monkeypatch.setattr(espn, "RAW", tmp_path)
     monkeypatch.setattr(arena, "LOG", tmp_path / "log.jsonl")
-    (tmp_path / "kbl.json").write_text(json.dumps(dict(name="KBL", count=False, length=40, unit="분", point="점")))
+    (tmp_path / "testlg.json").write_text(json.dumps(dict(name="KBL", count=False, length=40, unit="분", point="점")))
     d = toy()
     soon = (pd.Timestamp.now("Asia/Seoul") + pd.Timedelta(days=2)).date()
     d.loc[len(d)] = [str(soon), 2027, "A", "D", None, None]
-    d.to_csv(tmp_path / "kbl.csv", index=False)
+    d.to_csv(tmp_path / "testlg.csv", index=False)
     return tmp_path
 
 
 def test_custom_league_end_to_end(custom):
-    b = arena.train("kbl")["backtest"]
+    b = arena.train("testlg")["backtest"]
     assert b["model"]["acc"] > b["baseline"]["acc"]
-    ps = arena.upcoming("kbl", 5)[1]
+    ps = arena.upcoming("testlg", 5)[1]
     assert len(ps) == 1 and ps[0]["p"] > 0.7 and ps[0]["score"][0] > ps[0]["score"][1]
     arena.save(ps)
     late = {**ps[0], "id": "x", "start": "2020-01-01T00:00:00+00:00"}  # 이미 시작한 경기는 기록하지 않는다
     arena.save([late])
-    assert len(arena.read_log()) == 1 and arena.review("kbl") is None
+    assert len(arena.read_log()) == 1 and arena.review("testlg") is None
 
 
 def test_no_future_leak(custom):
-    sp = espn.all_sports()["kbl"]
-    a, _ = espn.load("kbl")
+    sp = espn.all_sports()["testlg"]
+    a, _ = espn.load("testlg")
     b = a.copy()
     b.loc[500:, "hs"] += 30
     x, y = arena.build(a, sp)[0], arena.build(b, sp)[0]

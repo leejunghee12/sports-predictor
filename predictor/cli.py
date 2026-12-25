@@ -12,32 +12,56 @@ from joblib import Parallel, delayed
 from . import data, evaluate, features
 from .names import ko as game_ko
 from .names import resolve as resolve_game
-from . import adjust, arena, espn
+from . import adjust, arena, espn, korea
 from .adjust import live
 from .engine import predict_match
 from .model import Model
 from .teams import ko, resolve
 
 OUT = data.ROOT / "data"
-BUNDLE, METRICS, LOG = OUT / "raw" / "bundle.pkl", OUT / "metrics.json", OUT / "predictions.jsonl"
 
 
-def make_bundle(as_of=None):
+class Soccer:
+    """축구 자료 묶음. 유럽과 K리그는 경기 방식과 자료가 달라 모델과 기록을 따로 둔다."""
+
+    def __init__(self, load, leagues, tag, first, rematch):
+        self.load, self.leagues, self.first, self.rematch = load, leagues, first, rematch
+        self.bundle = OUT / "raw" / f"bundle{tag}.pkl"
+        self.metrics, self.log = OUT / f"metrics{tag}.json", OUT / f"predictions{tag}.jsonl"
+
+    def key(self, season, home, away, date):
+        """K리그는 한 시즌에 같은 홈 경기를 두 번 치르기도 해 날짜까지 넣어 구분한다."""
+        return (int(season), home, away) + ((str(date)[:10],) if self.rematch else ())
+
+
+EURO = Soccer(lambda: data.load(), data.LEAGUES, "", 2005, False)
+KLEAGUE = Soccer(lambda: korea.load_kleague(), {"K1": "K리그1"}, "_kleague", 2014, True)
+
+
+def kind(a):
+    return KLEAGUE if getattr(a, "league", None) == "K1" else EURO
+
+
+def find(k, fx, text):
+    return resolve(text) if k is EURO else resolve_game(text, set(fx.home) | set(fx.away))
+
+
+def make_bundle(as_of=None, k=EURO):
     """as_of를 주면 그 날짜 이전 결과만 보고 학습한다(과거 시점 재현)."""
-    res, fx = data.load()
+    res, fx = k.load()
     if as_of is not None:
-        later = res[(res.date >= as_of) & res["div"].isin(data.LEAGUES)]
+        later = res[(res.date >= as_of) & res["div"].isin(k.leagues)]
         fx = pd.concat([later[["div", "date", "home", "away", "season"]].assign(time=""), fx], ignore_index=True)
         res = res[res.date < as_of]
     f, st = features.build(res)
-    return {"model": Model().fit(evaluate.training_set(f)), "state": st, "fixtures": fx,
+    return {"model": Model().fit(evaluate.training_set(f, k.first, k.leagues)), "state": st, "fixtures": fx,
             "through": str(res.date.max().date())}, f
 
 
-def bundle():
-    if not BUNDLE.exists():
+def bundle(k=EURO):
+    if not k.bundle.exists():
         raise SystemExit("먼저 train을 실행하세요.")
-    return pickle.loads(BUNDLE.read_bytes())  # 이 프로그램이 직접 만든 파일만 읽는다
+    return pickle.loads(k.bundle.read_bytes())  # 이 프로그램이 직접 만든 파일만 읽는다
 
 
 def show(o):
@@ -49,8 +73,8 @@ def show(o):
     print("  멘트:", o["comment"])
 
 
-def read_log():
-    return [json.loads(l) for l in LOG.read_text(encoding="utf-8").splitlines()] if LOG.exists() else []
+def read_log(k=EURO):
+    return [json.loads(l) for l in k.log.read_text(encoding="utf-8").splitlines()] if k.log.exists() else []
 
 
 def cmd_fetch(_):
@@ -61,24 +85,27 @@ def cmd_fetch(_):
         print(f"받지 못한 파일 {len(bad)}개. 첫 오류: {bad[0][0]}: {bad[0][1]}")
 
 
-def cmd_train(_):
-    b, f = make_bundle()
-    BUNDLE.write_bytes(pickle.dumps(b))
+def cmd_train(a):
+    k = kind(a)
+    b, f = make_bundle(k=k)
+    k.bundle.write_bytes(pickle.dumps(b))
     m = {"through": b["through"], "weights": dict(zip(("poisson", "logistic", "boosting"), map(float, b["model"].w))),
-         "rho": b["model"].rho, **evaluate.backtest(f)}
-    METRICS.write_text(json.dumps(m, indent=1))
+         "rho": b["model"].rho, **evaluate.backtest(evaluate.training_set(f, k.first, k.leagues))}
+    k.metrics.write_text(json.dumps(m, indent=1))
     s = m["same_matches"]
     print(f"검증 {m['model']['n']:,}경기  적중률 {m['model']['acc']:.1%}  정확한 스코어 {m['model']['exact']:.1%}")
-    print(f"로그손실  모델 {s['model']['logloss']:.4f} / 배당 시장 {s['market']['logloss']:.4f} / 단순 기준 {m['baseline']['logloss']:.4f}")
+    print(f"로그손실  모델 {m['model']['logloss']:.4f} / 단순 기준 {m['baseline']['logloss']:.4f}"
+          + (f" / 같은 경기에서 모델 {s['model']['logloss']:.4f}, 배당 시장 {s['market']['logloss']:.4f}" if s else ""))
     for g, v in sorted(m["importance"].items(), key=lambda t: -t[1]):
         print(f"  {features.GROUP_KO[g]:<12} {v:+.5f}")
 
 
 def cmd_predict(a):
-    b = make_bundle(pd.Timestamp(a.as_of))[0] if a.as_of else bundle()
+    k = kind(a)
+    b = make_bundle(pd.Timestamp(a.as_of), k)[0] if a.as_of else bundle(k)
     fx = b["fixtures"]
     if a.home:
-        h, w = resolve(a.home), resolve(a.away)
+        h, w = find(k, fx, a.home), find(k, fx, a.away)
         fx = fx[(fx.home == h) & (fx.away == w)]
     else:
         start = pd.Timestamp(a.start or a.as_of or fx.date.min())
@@ -88,7 +115,7 @@ def cmd_predict(a):
     if fx.empty:
         raise SystemExit("해당 조건의 예정 경기가 없습니다.")
     ctxs = json.loads(open(a.context, encoding="utf-8").read()) if a.context else {}
-    ctx = {tuple(resolve(t) for t in k.split(" vs ")): v for k, v in ctxs.items()}
+    ctx = {tuple(find(k, b["fixtures"], t) for t in m.split(" vs ")): v for m, v in ctxs.items()}
     out = [predict_match(b, r, ctx.get((r["home"], r["away"]))) for r in fx.to_dict("records")]
     for o in out:
         show(o)
@@ -99,28 +126,27 @@ def cmd_predict(a):
     if (fx.date.max() - pd.Timestamp(b["through"])).days > 25:
         print("경고: 마지막 반영 결과와 경기일 사이가 25일을 넘습니다. 그사이 경기력 변화가 빠져 있습니다. fetch 후 train 하세요.")
     if a.save:
-        keep = {(o["season"], o["home"], o["away"], o["through"]): o for o in read_log()}
+        keep = {(*k.key(o["season"], o["home"], o["away"], o["date"]), o["through"]): o for o in read_log(k)}
         for o in out:
-            rec = {k: o[k] for k in ("season", "div", "date", "home", "away", "p", "score", "lh", "la")}
+            rec = {c: o[c] for c in ("season", "div", "date", "home", "away", "p", "score", "lh", "la")}
             rec |= {"through": b["through"], "made_at": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"), "replay": bool(a.as_of)}
-            keep[(o["season"], o["home"], o["away"], b["through"])] = rec
-        LOG.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in keep.values()), encoding="utf-8")
+            keep[(*k.key(o["season"], o["home"], o["away"], o["date"]), b["through"])] = rec
+        k.log.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in keep.values()), encoding="utf-8")
         print(f"{len(out)}경기 예측 저장")
 
 
-def review():
-    res, _ = data.load()
-    act = {(int(r.season), r.home, r.away): r for r in res[res["div"].isin(data.LEAGUES)].itertuples()}
+def review(k=EURO):
+    res, _ = k.load()
+    act = {k.key(r.season, r.home, r.away, r.date): r for r in res[res["div"].isin(k.leagues)].itertuples()}
     latest = {}
-    log = read_log()
-    live_log = [o for o in log if not o["replay"] and (o["season"], o["home"], o["away"]) in act]
-    for o in live_log or log:  # 실제 사전 예측이 하나라도 있으면 재현 예측은 섞지 않는다. 경기 전 최신 것만 채점
-        k = (o["season"], o["home"], o["away"])
-        if k in act and pd.Timestamp(o["through"]) < act[k].date and (k not in latest or o["through"] > latest[k]["through"]):
-            latest[k] = o
+    log = [(k.key(o["season"], o["home"], o["away"], o["date"]), o) for o in read_log(k)]
+    live_log = [(i, o) for i, o in log if not o["replay"] and i in act]
+    for i, o in live_log or log:  # 실제 사전 예측이 하나라도 있으면 재현 예측은 섞지 않는다. 경기 전 최신 것만 채점
+        if i in act and pd.Timestamp(o["through"]) < act[i].date and (i not in latest or o["through"] > latest[i]["through"]):
+            latest[i] = o
     rows = []
-    for k, o in latest.items():
-        r, p = act[k], np.array(o["p"])
+    for i, o in latest.items():
+        r, p = act[i], np.array(o["p"])
         y = 0 if r.hg > r.ag else 1 if r.hg == r.ag else 2
         rows.append({**o, "actual": [int(r.hg), int(r.ag)], "date": str(r.date.date()), "y": y, "hit": bool(p.argmax() == y),
                      "exact": o["score"] == [int(r.hg), int(r.ag)], "loss": float(-np.log(p[y])),
@@ -137,8 +163,8 @@ def review():
             "goal_err": float(np.mean([r["goal_err"] for r in rows]) / 2)}
 
 
-def cmd_review(_):
-    r = review()
+def cmd_review(a):
+    r = review(kind(a))
     if not r:
         raise SystemExit("채점할 수 있는 저장된 예측이 없습니다.")
     print("과거 시점 재현 예측" if r["rows"][0]["replay"] else "경기 전에 저장한 예측")
@@ -151,8 +177,9 @@ def cmd_review(_):
 
 
 def cmd_live(a):
-    b = bundle()
-    h, w = resolve(a.home), resolve(a.away)
+    k = kind(a)
+    b = bundle(k)
+    h, w = find(k, b["fixtures"], a.home), find(k, b["fixtures"], a.away)
     fx = b["fixtures"][(b["fixtures"].home == h) & (b["fixtures"].away == w)]
     if fx.empty:
         raise SystemExit("예정 경기에 없습니다.")
@@ -245,28 +272,39 @@ def games_payload():
     return out, idle
 
 
-def cmd_dashboard(a):
-    b = bundle()
+def soccer_payload(k, start, days):
+    b = bundle(k)
     fx = b["fixtures"]
-    start = pd.Timestamp(a.start) if a.start else fx.date.min()
-    fx = fx[(fx.date >= start) & (fx.date < start + pd.Timedelta(days=a.days))]
+    start = pd.Timestamp(start) if start else fx.date.min()
+    fx = fx[(fx.date >= start) & (fx.date < start + pd.Timedelta(days=days))]
     keep = ("div", "date", "time", "home_ko", "away_ko", "base_p", "base_lh", "base_la", "rho", "drivers", "form", "comment")
     ms = []
     for r in fx.to_dict("records"):
         o, lg = predict_match(b, r), b["state"].lg[r["div"]]
-        ms.append({k: o[k] for k in keep} | {"home_adv": float(np.log(lg[0] / lg[1]))})
-    rv = review()
+        ms.append({c: o[c] for c in keep} | {"home_adv": float(np.log(lg[0] / lg[1]))})
+    rv = review(k)
     if rv:
         rv["replay"] = all(r["replay"] for r in rv["rows"])
         rv["through"] = max(r["through"] for r in rv["rows"])
         rv["rows"] = [{"date": r["date"], "home_ko": ko(r["home"]), "away_ko": ko(r["away"]),
-                       **{k: r[k] for k in ("score", "actual", "p", "hit", "exact")}} for r in reversed(rv["rows"])]
-    d = {"through": b["through"], "leagues": data.LEAGUES, "names": features.GROUP_KO, "matches": ms, "review": rv,
-         "metrics": json.loads(METRICS.read_text()),
-         "coef": {"absence": adjust.ABSENCE, "weather": adjust.WEATHER, "second_half": adjust.SECOND_HALF, "red": adjust.RED}}
+                       **{c: r[c] for c in ("score", "actual", "p", "hit", "exact")}} for r in reversed(rv["rows"])]
+    return {"through": b["through"], "leagues": k.leagues, "matches": ms, "review": rv, "metrics": json.loads(k.metrics.read_text())}
+
+
+def cmd_dashboard(a):
+    d = soccer_payload(EURO, a.start, a.days) | {
+        "names": features.GROUP_KO,
+        "coef": {"absence": adjust.ABSENCE, "weather": adjust.WEATHER, "second_half": adjust.SECOND_HALF, "red": adjust.RED}}
+    ms = d["matches"]
     d["games"], d["idle"] = games_payload()
-    d["game_names"] = arena.GROUP_KO
-    if not ms and not d["games"]:
+    d["game_names"], d["kleague"] = arena.GROUP_KO, None
+    if KLEAGUE.bundle.exists():
+        kl = soccer_payload(KLEAGUE, a.start, a.days)
+        if kl["matches"]:
+            d["kleague"] = kl
+        else:
+            d["idle"].append({"name": "K리그1", "acc": kl["metrics"]["model"]["acc"]})
+    if not ms and not d["games"] and not d["kleague"]:
         raise SystemExit("해당 기간의 예정 경기가 없습니다.")
     js = json.dumps(d, ensure_ascii=False).replace("</", "<\\/")
     t = (data.ROOT / "predictor" / "template.html").read_text(encoding="utf-8")
@@ -276,22 +314,28 @@ def cmd_dashboard(a):
 
 def cmd_daily(_):
     """무인 실행용: 수집 -> 학습 -> 오늘 이후 예측 저장 -> 채점 -> 예측판."""
-    before = json.loads(METRICS.read_text())["through"] if METRICS.exists() else ""
+    before = json.loads(EURO.metrics.read_text())["through"] if EURO.metrics.exists() else ""
     cmd_fetch(None)
     through = str(data.load()[0].date.max().date())
     if through < before:  # 최신 소스를 못 받아 과거 자료로 되돌아간 경우
         raise SystemExit(f"중단: 받은 자료({through})가 기존({before})보다 오래됐습니다.")
-    cmd_train(None)
+    main(["train"])
+    try:
+        korea.fetch_kleague()
+        main(["train", "--league", "K1"])
+    except (OSError, KeyError, ValueError) as e:
+        print(f"::warning::K리그 수집 실패, 이번에는 건너뜁니다: {e!r}")
     main(["games-train"])
     for c in espn.all_sports():
         if (espn.RAW / f"bundle_{c}.pkl").exists():
             arena.save(arena.upcoming(c, 3)[1])
     main(["games-review"])
     today = dt.datetime.now(dt.UTC).date().isoformat()
-    for argv in (["predict", "--start", today, "--days", "5", "--save"], ["review"], ["dashboard", "--start", today, "--days", "18"]):
+    for argv in (["predict", "--start", today, "--days", "5", "--save"], ["review"],
+                 ["predict", "--league", "K1", "--start", today, "--days", "5", "--save"], ["review", "--league", "K1"], ["dashboard", "--start", today, "--days", "18"]):
         try:
             main(argv)
-        except SystemExit as e:  # 휴식기에는 예정 경기나 채점 대상이 없을 수 있다
+        except (SystemExit, FileNotFoundError) as e:  # 휴식기에는 예정 경기나 채점 대상이 없을 수 있다
             print(f"{argv[0]} 건너뜀: {e}")
 
 
@@ -299,19 +343,23 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="predictor")
     sp = ap.add_subparsers(required=True)
     sp.add_parser("fetch", help="데이터 갱신").set_defaults(f=cmd_fetch)
-    sp.add_parser("train", help="학습 및 전진 검증").set_defaults(f=cmd_train)
+    t = sp.add_parser("train", help="학습 및 전진 검증")
+    t.add_argument("--league", choices=["K1"])
+    t.set_defaults(f=cmd_train)
     sp.add_parser("daily", help="수집부터 예측판까지 한 번에").set_defaults(f=cmd_daily)
     p = sp.add_parser("predict", help="예정 경기 예측")
     p.add_argument("home", nargs="?")
     p.add_argument("away", nargs="?")
     p.add_argument("--start")
     p.add_argument("--days", type=int, default=4)
-    p.add_argument("--league", choices=list(data.LEAGUES))
+    p.add_argument("--league", choices=[*data.LEAGUES, "K1"])
     p.add_argument("--context", help="결장·날씨 등 JSON")
     p.add_argument("--as-of", help="이 날짜 이전 정보만으로 재현")
     p.add_argument("--save", action="store_true")
     p.set_defaults(f=cmd_predict)
-    sp.add_parser("review", help="저장한 예측과 실제 결과 비교").set_defaults(f=cmd_review)
+    v = sp.add_parser("review", help="저장한 예측과 실제 결과 비교")
+    v.add_argument("--league", choices=["K1"])
+    v.set_defaults(f=cmd_review)
     g = sp.add_parser("games-train", help="농구·하키·야구 등 수집과 학습")
     g.add_argument("sports", nargs="*")
     g.set_defaults(f=cmd_games_train)
@@ -339,6 +387,7 @@ def main(argv=None):
     l = sp.add_parser("live", help="경기 중 재계산")
     l.add_argument("home")
     l.add_argument("away")
+    l.add_argument("--league", choices=["K1"])
     l.add_argument("--minute", type=int, required=True)
     l.add_argument("--score", required=True)
     l.add_argument("--red-home", type=int, default=0)

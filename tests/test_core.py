@@ -73,12 +73,12 @@ def test_names_and_season():
 def test_review_keeps_replay_and_live_apart(monkeypatch):
     from predictor import cli
     res = pd.DataFrame([dict(div="E0", date=pd.Timestamp("2026-12-26"), season=2026, home=h, away="X", hg=1., ag=0.) for h in "AB"])
-    base = dict(season=2026, away="X", p=[0.5, 0.3, 0.2], score=[1, 0], lh=1.4, la=1.0)
+    base = dict(season=2026, date="2026-12-26", away="X", p=[0.5, 0.3, 0.2], score=[1, 0], lh=1.4, la=1.0)
     log = [{**base, "home": "A", "through": "2026-12-21", "replay": True},
            {**base, "home": "B", "through": "2026-12-21", "replay": False},
            {**base, "home": "B", "through": "2026-12-26", "replay": False, "p": [1.0, 0.0, 0.0]}]  # 경기 후 예측은 제외
     monkeypatch.setattr(cli.data, "load", lambda: (res, None))
-    monkeypatch.setattr(cli, "read_log", lambda: log)
+    monkeypatch.setattr(cli, "read_log", lambda k: log)
     r = cli.review()
     assert r["n"] == 1 and r["rows"][0]["home"] == "B" and r["rows"][0]["p"][0] == 0.5
 
@@ -87,8 +87,33 @@ def test_daily_refuses_older_data(monkeypatch, tmp_path):
     from predictor import cli
     m = tmp_path / "metrics.json"
     m.write_text('{"through": "2026-12-21"}')
-    monkeypatch.setattr(cli, "METRICS", m)
+    monkeypatch.setattr(cli.EURO, "metrics", m)
     monkeypatch.setattr(cli, "cmd_fetch", lambda _: None)
     monkeypatch.setattr(cli.data, "load", lambda: (pd.DataFrame({"date": [pd.Timestamp("2026-09-20")]}), None))
     with pytest.raises(SystemExit, match="중단"):
         cli.cmd_daily(None)
+
+
+def test_korea_parsers(tmp_path, monkeypatch):
+    import datetime as dt
+    from predictor import korea
+    g = lambda **k: {"seasonGrade": 1, "gameCode": "01", "gmkey": "a", "gameDate": "20261220", "gameStart": "1400", "isEnded": 1,
+                     "tcodeH": "73", "tnameH": "고양 캐롯", "tcodeA": "55", "tnameA": "서울 SK", "scoreH": 80, "scoreA": 70,
+                     "seasonName1": "2026-2027", **k}
+    out = korea.parse_kbl([g(), g(gmkey="b", gameDate="20261230", isEnded=0, scoreH=0, scoreA=0, tcodeH="66", tnameH="고양 소노"),
+                           g(gmkey="c", gameCode="10"), g(gmkey="d", seasonGrade=2)], dt.date(2026, 12, 25))
+    assert [r["id"] for r in out] == ["a", "b"]  # 올스타·D리그 제외
+    assert out[0]["home"] == out[1]["home"] == "고양 소노" and out[0]["season"] == 2027
+    assert out[0]["start"] == "2026-12-20T05:00Z" and (out[0]["hs"], out[1]["hs"]) == (80, None)
+
+    # K리그: 월별 갱신이 그 달만 바꾸고 이전 달은 보존한다
+    monkeypatch.setattr(korea, "RAW", tmp_path)
+    head = "id,div,season,date,time,home,away,home_n,away_n,hg,ag\n"
+    (tmp_path / "games_kleague.csv").write_text(head + "2026-1-1-1,K1,2026,2026-03-01,14:00,K05,K26,전북,부천,2,3\n"
+                                                "2026-1-1-9,K1,2026,2026-12-05,14:00,K05,K26,전북,부천,,\n", encoding="utf-8")
+    k = {"meetSeq": 1, "gameId": 9, "gameDate": "2026.12.06", "gameTime": "14:00", "homeTeam": "K05", "awayTeam": "K26",
+         "homeTeamName": "전북", "awayTeamName": "부천", "homeGoal": 1, "awayGoal": 1, "endYn": "Y"}
+    monkeypatch.setattr(korea, "_call", lambda u, h, b: {"data": {"scheduleList": [k] if (b["leagueId"], b["year"], b["month"]) == ("1", "2026", "12") else []}})
+    korea.fetch_kleague(dt.date(2026, 12, 25))
+    res, todo = korea.load_kleague()
+    assert list(res.date.dt.strftime("%Y-%m-%d")) == ["2026-03-01", "2026-12-06"] and todo.empty
