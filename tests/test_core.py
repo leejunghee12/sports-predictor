@@ -68,3 +68,27 @@ def test_names_and_season():
     assert josa("첼시", "은는") == "첼시는" and josa("아스널", "은는") == "아스널은"
     s = data.season_series(pd.Series(pd.to_datetime(["2020-07-26", "2020-09-12", "2026-12-25"])))
     assert list(s) == [2019, 2020, 2026]
+
+
+def test_review_keeps_replay_and_live_apart(monkeypatch):
+    from predictor import cli
+    res = pd.DataFrame([dict(div="E0", date=pd.Timestamp("2026-12-26"), season=2026, home=h, away="X", hg=1., ag=0.) for h in "AB"])
+    base = dict(season=2026, away="X", p=[0.5, 0.3, 0.2], score=[1, 0], lh=1.4, la=1.0)
+    log = [{**base, "home": "A", "through": "2026-12-21", "replay": True},
+           {**base, "home": "B", "through": "2026-12-21", "replay": False},
+           {**base, "home": "B", "through": "2026-12-26", "replay": False, "p": [1.0, 0.0, 0.0]}]  # 경기 후 예측은 제외
+    monkeypatch.setattr(cli.data, "load", lambda: (res, None))
+    monkeypatch.setattr(cli, "read_log", lambda: log)
+    r = cli.review()
+    assert r["n"] == 1 and r["rows"][0]["home"] == "B" and r["rows"][0]["p"][0] == 0.5
+
+
+def test_daily_refuses_older_data(monkeypatch, tmp_path):
+    from predictor import cli
+    m = tmp_path / "metrics.json"
+    m.write_text('{"through": "2026-12-21"}')
+    monkeypatch.setattr(cli, "METRICS", m)
+    monkeypatch.setattr(cli, "cmd_fetch", lambda _: None)
+    monkeypatch.setattr(cli.data, "load", lambda: (pd.DataFrame({"date": [pd.Timestamp("2026-09-20")]}), None))
+    with pytest.raises(SystemExit, match="중단"):
+        cli.cmd_daily(None)

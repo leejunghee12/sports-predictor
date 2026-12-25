@@ -12,6 +12,12 @@
     python -m predictor.cli dashboard             # dashboard.html 생성
     python -m pytest -q
 
+## 매일 자동 갱신
+
+`.github/workflows/daily.yml`이 매일 05:12 UTC(한국 시간 14:12)에 `daily` 명령을 실행하고
+예측 기록, 검증 성적, `dashboard.html`을 커밋한다. Actions 탭에서 직접 실행할 수도 있다.
+받은 자료가 기존보다 오래됐으면 아무것도 바꾸지 않고 실패로 끝난다.
+
 ## 구조
 
 | 파일 | 역할 |

@@ -108,7 +108,9 @@ def review():
     res, _ = data.load()
     act = {(int(r.season), r.home, r.away): r for r in res[res["div"].isin(data.LEAGUES)].itertuples()}
     latest = {}
-    for o in read_log():  # 경기 전에 만든 예측 중 가장 최신 것만 채점
+    log = read_log()
+    live_log = [o for o in log if not o["replay"] and (o["season"], o["home"], o["away"]) in act]
+    for o in live_log or log:  # 실제 사전 예측이 하나라도 있으면 재현 예측은 섞지 않는다. 경기 전 최신 것만 채점
         k = (o["season"], o["home"], o["away"])
         if k in act and pd.Timestamp(o["through"]) < act[k].date and (k not in latest or o["through"] > latest[k]["through"]):
             latest[k] = o
@@ -135,6 +137,7 @@ def cmd_review(_):
     r = review()
     if not r:
         raise SystemExit("채점할 수 있는 저장된 예측이 없습니다.")
+    print("과거 시점 재현 예측" if r["rows"][0]["replay"] else "경기 전에 저장한 예측")
     for x in r["rows"]:
         print(f"{'O' if x['hit'] else 'X'} {x['date']} {ko(x['home'])} {x['actual'][0]}-{x['actual'][1]} {ko(x['away'])}"
               f"  예상 {x['score'][0]}-{x['score'][1]}  ({x['p'][0]:.0%}/{x['p'][1]:.0%}/{x['p'][2]:.0%})")
@@ -183,11 +186,28 @@ def cmd_dashboard(a):
     print(f"dashboard.html 생성 ({len(ms)}경기)")
 
 
+def cmd_daily(_):
+    """무인 실행용: 수집 -> 학습 -> 오늘 이후 예측 저장 -> 채점 -> 예측판."""
+    before = json.loads(METRICS.read_text())["through"] if METRICS.exists() else ""
+    cmd_fetch(None)
+    through = str(data.load()[0].date.max().date())
+    if through < before:  # 최신 소스를 못 받아 과거 자료로 되돌아간 경우
+        raise SystemExit(f"중단: 받은 자료({through})가 기존({before})보다 오래됐습니다.")
+    cmd_train(None)
+    today = dt.datetime.now(dt.UTC).date().isoformat()
+    for argv in (["predict", "--start", today, "--days", "5", "--save"], ["review"], ["dashboard", "--start", today, "--days", "18"]):
+        try:
+            main(argv)
+        except SystemExit as e:  # 휴식기에는 예정 경기나 채점 대상이 없을 수 있다
+            print(f"{argv[0]} 건너뜀: {e}")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="predictor")
     sp = ap.add_subparsers(required=True)
     sp.add_parser("fetch", help="데이터 갱신").set_defaults(f=cmd_fetch)
     sp.add_parser("train", help="학습 및 전진 검증").set_defaults(f=cmd_train)
+    sp.add_parser("daily", help="수집부터 예측판까지 한 번에").set_defaults(f=cmd_daily)
     p = sp.add_parser("predict", help="예정 경기 예측")
     p.add_argument("home", nargs="?")
     p.add_argument("away", nargs="?")
