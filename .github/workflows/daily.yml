@@ -19,12 +19,17 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: python -m pytest -q
+      - uses: actions/cache@v4   # 지난 기록은 다시 받지 않고 최근 두 달만 갱신
+        with:
+          path: data/raw/games_*.csv
+          key: games-${{ github.run_id }}
+          restore-keys: games-
       - run: python -m predictor.cli daily
       - name: Commit results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/metrics.json data/predictions.jsonl dashboard.html
+          git add data/*.json data/*.jsonl dashboard.html
           git diff --cached --quiet && exit 0
           git commit -m "일일 갱신 $(date -u +%F)"
           git pull --rebase origin main

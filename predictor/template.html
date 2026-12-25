@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>축구 승부 예측판</title>
-<meta name="claude:search" content="유럽 5대 리그 축구 경기의 승·무·패 확률과 예상 스코어를 보여 주는 예측판. 경기를 고르고 결장 선수, 날씨, 경기 중 스코어를 바꾸면 확률이 다시 계산된다. 짙은 초록 경기장 화면, 중계 멘트, 모델 검증 성적이 함께 있다. Football match predictor dashboard.">
+<title>스포츠 승부 예측판</title>
+<meta name="claude:search" content="축구, 농구, 아이스하키, 야구, 미식축구 경기의 승리 확률과 예상 스코어를 보여 주는 중계용 예측판. 종목과 경기를 고르고 결장 영향이나 경기 중 스코어를 바꾸면 확률이 다시 계산된다. 짙은 초록 경기장 화면, 중계 멘트, 모델 검증 성적이 함께 있다. Multi-sport match predictor dashboard.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1710);--ink:light-dark(#0f1d14,#edf5ee);--mut:light-dark(#55645a,#a3b5a8);--line:light-dark(#d5ddd7,#2b3d31);--bar:light-dark(#0b5a30,#5cc588);--alt:light-dark(#c2410c,#ffb03a);--soft:light-dark(#edf4ef,#15251b)}
@@ -18,7 +18,7 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--alt);outline-offset
 #pitch>svg{position:absolute;inset:0;width:100%;height:100%;opacity:.22}
 #pitch .in{position:relative}
 #pitch h1{font-size:20px}.top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
-#pitch select{background:#08431f;border-color:#6fa384;color:#fff;max-width:100%}
+#pitch select{background:rgba(0,0,0,.32);border-color:rgba(255,255,255,.45);color:#fff;max-width:100%}
 .sel{display:flex;flex-wrap:wrap;gap:8px}
 .duel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;text-align:center;margin:26px 0 18px}
 .duel .big{font-size:clamp(23px,4.6vw,50px)}.duel .sc{font-size:clamp(50px,11vw,120px);white-space:nowrap}
@@ -29,7 +29,7 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--alt);outline-offset
 .g{display:grid;gap:32px 48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
 .row{display:grid;grid-template-columns:9em minmax(0,1fr) 4.6em;gap:10px;align-items:center;padding:5px 0}
 .row b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
-.tr{height:14px;position:relative}.tr i{position:absolute;inset-block:0;left:0;background:var(--bar);border-radius:0 4px 4px 0}.tr i.alt{background:var(--alt)}.tr i.neg{border-radius:4px 0 0 4px}.mid{border-left:1px solid var(--mut)}
+.tr{height:14px;position:relative}.tr i{position:absolute;inset-block:0;left:0;background:var(--bar);border-radius:0 4px 4px 0}.tr i.alt{background:var(--alt)}.tr i.neg{border-radius:4px 0 0 4px}[hidden]{display:none!important}.mid{border-left:1px solid var(--mut)}
 .soft{background:var(--soft)}
 .f{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}.f label{font-size:14px;display:grid;gap:4px}.f input[type=range]{width:150px;height:44px;accent-color:var(--bar)}.f input[type=number]{width:76px}
 .f .ck{display:flex;align-items:center;gap:8px;min-height:44px;font-size:16px}.ck input{width:20px;height:20px}
@@ -39,28 +39,28 @@ ul{list-style:none;margin:0 0 12px;padding:0}#abs li{display:flex;justify-conten
 .figs{display:flex;flex-wrap:wrap;gap:16px 48px;margin:18px 0 28px}.figs .big{font-size:46px}.figs span{font-size:14px;color:var(--mut)}
 svg text{fill:var(--ink);font-size:13px}
 @media(max-width:600px){table{font-size:13px}.row{grid-template-columns:7.4em minmax(0,1fr) 4.2em;font-size:14px}}
-</style></head><body>
-<section class="band" id="pitch"><svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M600 0V500M0 110H150V390H0M1200 110H1050V390H1200M0 190H55V310H0M1200 190H1145V310H1200M150 200a62 62 0 0 1 0 100M1050 200a62 62 0 0 0 0 100"/><circle cx="600" cy="250" r="105"/></svg>
-<div class="in"><div class="top"><h1>축구 승부 예측판</h1><div class="sel"><select id="lg" aria-label="리그"></select><select id="mt" aria-label="경기"></select></div></div>
+#pitch option{background:#1a1a1a;color:#fff}</style></head><body>
+<section class="band" id="pitch"><svg id="lines" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M600 0V500M0 110H150V390H0M1200 110H1050V390H1200M0 190H55V310H0M1200 190H1145V310H1200M150 200a62 62 0 0 1 0 100M1050 200a62 62 0 0 0 0 100"/><circle cx="600" cy="250" r="105"/></svg>
+<div class="in"><div class="top"><h1>스포츠 승부 예측판</h1><div class="sel"><select id="sp" aria-label="종목"></select><select id="lg" aria-label="리그"></select><select id="mt" aria-label="경기"></select></div></div>
 <div class="duel"><div><div class="big" id="hn"></div><small id="hf"></small></div><div><div class="big sc" id="sc"></div><small id="when"></small></div><div><div class="big" id="an"></div><small id="af"></small></div></div>
 <div class="wdl" id="wdl"></div><div class="lab" id="lab"></div></div></section>
 <section class="band"><div class="g"><div><h2>중계 멘트</h2><p id="say"></p><button id="copy">멘트 복사</button></div>
-<div><h2>주요 경기 변수</h2><p class="mut">평균적인 경기와 비교해 어느 팀 쪽으로 기대득점 비율을 움직였는지</p><div id="drv"></div></div>
-<div><h2>스코어 확률</h2><div id="top"></div><p class="mut" id="ou"></p></div></div></section>
-<section class="band soft"><h2>변수를 넣어 다시 계산</h2><p>결장·날씨의 영향 크기는 학습값이 아니라 가정값입니다. 공개 데이터에 과거 라인업 기록이 없어 검증하지 못했습니다.</p>
-<div class="g"><div><h3>경기 전: 결장과 환경</h3><div class="f">
+<div><h2>주요 경기 변수</h2><p class="mut" id="dn"></p><div id="drv"></div></div>
+<div><h2 id="th">스코어 확률</h2><div id="top"></div><p class="mut" id="ou"></p></div></div></section>
+<section class="band soft"><h2>변수를 넣어 다시 계산</h2><p id="an2"></p>
+<div class="g"><div><h3>경기 전: 결장과 환경</h3><div id="gm"><div class="f"><label><span>전력 조정 <b id="ajv"></b></span><input type="range" id="aj" style="width:min(100%,320px)"></label><button id="ajr">초기화</button></div><div class="g" id="inj"></div></div><div id="so"><div class="f">
 <label>팀<select id="asd"><option value="home">홈</option><option value="away">원정</option></select></label>
 <label>포지션<select id="arl"><option value="FW">공격수</option><option value="MF">미드필더</option><option value="DF">수비수</option><option value="GK">골키퍼</option></select></label>
 <label><span>팀 내 비중 <b id="aiv"></b></span><input type="range" id="aim" min="10" max="100" step="10" value="80"></label>
 <label><span>대체 선수 수준 <b id="arv"></b></span><input type="range" id="arp" min="0" max="100" step="10" value="50"></label>
 <label><span>결장 확률 <b id="apv"></b></span><input type="range" id="apo" min="10" max="100" step="10" value="100"></label>
 <button id="add">결장 추가</button></div><ul id="abs"></ul>
-<div class="f"><label>날씨<select id="wx"></select></label><label class="ck"><input type="checkbox" id="nt">중립 경기장</label><button id="rst">초기화</button></div></div>
-<div><h3>경기 중: 현재 상황</h3><div class="f"><label><span>경과 시간 <b id="mnv"></b></span><input type="range" id="mn" min="0" max="90" value="60"></label>
+<div class="f"><label>날씨<select id="wx"></select></label><label class="ck"><input type="checkbox" id="nt">중립 경기장</label><button id="rst">초기화</button></div></div></div>
+<div><h3>경기 중: 현재 상황</h3><div class="f"><label id="mnl"><span>경과 시간 <b id="mnv"></b></span><input type="range" id="mn" min="0" max="90" value="60"></label>
 <label>홈 득점<input type="number" id="lh" min="0" max="15" value="0"></label><label>원정 득점<input type="number" id="la" min="0" max="15" value="1"></label>
-<label>홈 퇴장<input type="number" id="rh" min="0" max="4" value="0"></label><label>원정 퇴장<input type="number" id="ra" min="0" max="4" value="0"></label></div><div id="lv"></div></div></div></section>
-<section class="band"><h2 id="ph"></h2><p id="pp"></p><div class="figs" id="figs"></div>
-<div class="g"><div><h3>어떤 요소가 실제로 예측에 기여했나</h3><p class="mut">해당 정보를 뒤섞었을 때 늘어난 로그손실(×1000). 클수록 중요</p><div id="imp"></div><p class="mut">결장·선발·전술·날씨·감독 교체는 데이터가 없어 측정하지 못했습니다. 휴식일은 리그 경기만으로 계산해 컵대회 피로가 빠져 있습니다.</p></div>
+<label class="rd">홈 퇴장<input type="number" id="rh" min="0" max="4" value="0"></label><label class="rd">원정 퇴장<input type="number" id="ra" min="0" max="4" value="0"></label></div><div id="lv"></div></div></div></section>
+<section class="band" id="ms"><h2 id="ph"></h2><p id="pp"></p><div class="figs" id="figs"></div>
+<div class="g"><div><h3>어떤 요소가 실제로 예측에 기여했나</h3><p class="mut">해당 정보를 뒤섞었을 때 늘어난 로그손실(×1000). 클수록 중요</p><div id="imp"></div><p class="mut" id="in2"></p></div>
 <div><h3>확률을 믿어도 되나</h3><p class="mut">예측 확률과 실제 발생 비율. 점이 대각선에 가까울수록 정확</p><svg id="cal" width="100%" height="270" role="img" aria-label="예측 확률 대비 실제 비율"></svg></div></div></section>
 <section class="band soft" id="rv"><h2>예측과 실제 결과 비교</h2><p id="rp"></p><div class="scroll"><table><thead><tr><th>날짜</th><th>경기</th><th>예상</th><th>실제</th><th>승/무/패</th><th>판정</th></tr></thead><tbody id="rt"></tbody></table></div><button id="more" style="margin-top:14px">전체 보기</button></section>
 <section class="band"><p class="mut" id="ft"></p></section>
@@ -71,7 +71,7 @@ const pois=l=>{const a=[Math.exp(-l)];for(let i=1;i<N;i++)a.push(a[i-1]*l/i);ret
 const mat=(h,a,r)=>{const p=pois(h),q=pois(a);let m=p.map(x=>q.map(y=>x*y));m[0][0]*=1-h*a*r;m[0][1]*=1+h*r;m[1][0]*=1+a*r;m[1][1]*=1-r;m=m.map(x=>x.map(v=>Math.max(0,v)));const s=m.flat().reduce((x,y)=>x+y);return m.map(x=>x.map(v=>v/s))};
 const reg=(i,j)=>i>j?0:i==j?1:2,wdl=m=>{const p=[0,0,0];m.forEach((r,i)=>r.forEach((v,j)=>p[reg(i,j)]+=v));return p};
 let abs=[],all=false;
-const cur=()=>D.matches[+$('mt').value];
+const G=()=>D.games[$('sp').value],soc=()=>!G(),list0=()=>soc()?D.matches:G().matches,cur=()=>list0()[+$('mt').value];
 function calc(o,ab,wx,nt){const w0=wdl(mat(o.base_lh,o.base_la,o.rho)),w=o.base_p.map((p,i)=>p/w0[i]);let M=mat(1,1,0).map(r=>r.map(()=>0)),eh=0,ea=0;
  for(let k=0;k<1<<ab.length;k++){let pr=1,dh=C.weather[wx],da=dh;if(nt){dh-=o.home_adv/2;da+=o.home_adv/2}
   ab.forEach((a,i)=>{const on=k>>i&1;pr*=on?a.p:1-a.p;if(!on)return;const g=a.imp*(1-a.rep),[x,y]=C.absence[a.role];if(a.side=='home'){dh-=x*g;da+=y*g}else{da-=x*g;dh+=y*g}});
@@ -79,37 +79,79 @@ function calc(o,ab,wx,nt){const w0=wdl(mat(o.base_lh,o.base_la,o.rho)),w=o.base_
   m.forEach((r,i)=>r.forEach((v,j)=>M[i][j]+=v/s*pr));eh+=h*pr;ea+=a*pr}
  return{M,p:wdl(M),lh:eh,la:ea}}
 function live(l,a,mn,hg,ag,rh,ra){const S=C.second_half,f=mn<45?S+(1-S)*(45-mn)/45:S*(90-mn)/45,R=C.red,m=mat(l*f*R[0]**rh*R[1]**ra,a*f*R[0]**ra*R[1]**rh,0),p=[0,0,0];m.forEach((r,i)=>r.forEach((v,j)=>p[reg(i+hg,j+ag)]+=v));return p}
+
+// 승패 종목: Python arena.py와 같은 계산
+const erf=x=>{const t=1/(1+.3275911*Math.abs(x)),y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return x<0?-y:y},cdf=z=>(1+erf(z/Math.SQRT2))/2;
+const nb=(m,d,n=31)=>{const a=[];if(d<1.02){a.push(Math.exp(-m));for(let i=1;i<n;i++)a.push(a[i-1]*m/i)}else{const r=m/(d-1),p=1/d;a.push(p**r);for(let i=0;i<n-1;i++)a.push(a[i]*(i+r)/(i+1)*(1-p))}return a};
+const cells=(h,a,d)=>{const p=nb(h,d),q=nb(a,d),L=[];p.forEach((x,i)=>q.forEach((y,j)=>L.push([i,j,x*y])));return L};
+const ser=(q,i,j,n)=>i>=n?1:j>=n?0:q*ser(q,i+1,j,n)+(1-q)*ser(q,i,j+1,n),sq=(p,n)=>{let l=0,r=1;for(let i=0;i<40;i++){const m=(l+r)/2;ser(m,0,0,n)<p?l=m:r=m}return(l+r)/2},comb=(n,k)=>k?comb(n-1,k-1)*n/k:1;
+function calcG(o,adj,g){const p=adj?cdf(o.z+adj/g.sd):o.p,t=o.h+o.a,m=adj?g.sd*o.z+adj:o.h-o.a,h=Math.max(.3,(t+m)/2),a=Math.max(.3,(t-m)/2),up=p>=.5;let top,s;
+ if(g.sets){const q=sq(p,g.sets);top=[];for(let k=0;k<g.sets;k++){top.push([g.sets,k,comb(g.sets-1+k,k)*q**g.sets*(1-q)**k]);top.push([k,g.sets,comb(g.sets-1+k,k)*(1-q)**g.sets*q**k])}}
+ else if(g.count){const L=cells(h,a,g.disp),w=L.reduce((s,x)=>s+(x[0]>x[1]?x[2]:0),0),l=L.reduce((s,x)=>s+(x[0]<x[1]?x[2]:0),0);top=L.filter(x=>x[0]!=x[1]).map(x=>[x[0],x[1],x[2]*(x[0]>x[1]?p/w:(1-p)/l)])}
+ if(top){top.sort((x,y)=>y[2]-x[2]);s=top.find(x=>x[0]>x[1]==up)}else{let x=Math.round(h),y=Math.round(a);if(x==y)up?x++:y++;s=[x,y]}
+ return{p,h,a,m,s,top}}
+function liveG(o,g,pl,hs,as){if(g.sets)return ser(sq(o.p,g.sets),hs,as,g.sets);const f=1-Math.min(1,pl/g.length),d=hs-as,ot=.5+(o.p-.5)/2;if(!f)return d>0?1:d<0?0:ot;
+ if(g.count){const L=cells(o.h*f,o.a*f,g.disp);let w=0,e=0,t=0;L.forEach(([i,j,v])=>{t+=v;if(i-j+d>0)w+=v;else if(i-j+d==0)e+=v});return(w+e*ot)/t}return cdf((d+(o.h-o.a)*f)/(g.sd*Math.sqrt(f)))}
+window.__g=calcG;window.__gl=liveG;window.D=D;
+const kst=t=>new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(t));
 window.__calc=calc;window.__live=live;
-const bars=p=>['h','d','a'].map((c,i)=>`<div class="${c}" style="width:${p[i]*100}%">${p[i]>.07?pc(p[i]):''}</div>`).join('');
+const bars=p=>['h','d','a'].map((c,i)=>p[i]?`<div class="${c}" style="width:${p[i]*100}%">${p[i]>.07?pc(p[i]):''}</div>`:'').join('');
 const row=(n,w,v,c='')=>`<div class="row"><span>${n}</span><div class="tr"><i class="${c}" style="width:${w}%"></i></div><b>${v}</b></div>`;
-function draw(){const o=cur(),r=calc(o,abs,$('wx').value,$('nt').checked),b=r.p.indexOf(Math.max(...r.p)),L=[];r.M.forEach((x,i)=>x.forEach((v,j)=>L.push([i,j,v])));L.sort((x,y)=>y[2]-x[2]);
- const s=L.find(x=>reg(x[0],x[1])==b),ch=abs.length||$('wx').value!='정상'||$('nt').checked;
- $('hn').textContent=o.home_ko;$('an').textContent=o.away_ko;$('sc').textContent=s[0]+' : '+s[1];
- $('hf').textContent='최근 5경기 '+o.form[0];$('af').textContent='최근 5경기 '+o.form[1];$('when').textContent=o.date+' '+o.time;$('wdl').innerHTML=bars(r.p);$('lab').innerHTML=['홈 승','무승부','원정 승'].map((t,i)=>`<span style="flex:${r.p[i]} 1 0;min-width:max-content;text-align:center">${t}</span>`).join('');
+const head=(o,p,s,when)=>{$('hn').textContent=o.home_ko;$('an').textContent=o.away_ko;$('sc').textContent=s[0]+' : '+s[1];$('sc').style.fontSize=s[0]>99||s[1]>99?'clamp(34px,7.5vw,88px)':'';$('hf').textContent='최근 5경기 '+o.form[0];$('af').textContent='최근 5경기 '+o.form[1];$('when').textContent=when;$('wdl').innerHTML=bars(p);$('lab').innerHTML=['홈 승','무승부','원정 승'].map((t,i)=>p[i]?`<span style="flex:${p[i]} 1 0;min-width:max-content;text-align:center">${t}</span>`:'').join('')};
+const drivers=(o,names,min,mx0,fmt)=>{const mx=Math.max(mx0,...o.drivers.map(d=>Math.abs(d[1])));$('drv').innerHTML=`<div class="row mut"><span></span><div style="display:flex;justify-content:space-between"><span>${esc(o.home_ko)}</span><span>${esc(o.away_ko)}</span></div><b></b></div>`+o.drivers.filter(d=>Math.abs(d[1])>=min).map(([g,c])=>{const w=Math.abs(c)/mx*50;return`<div class="row"><span>${names[g]}</span><div class="tr"><i class="${c<0?'alt':'neg'}" style="left:${c<0?50:50-w}%;width:${w}%"></i><i class="mid" style="left:50%;background:none"></i></div><b>${fmt(Math.abs(c))}</b></div>`}).join('')};
+const num=i=>Math.max(0,Math.min(+$(i).max,Math.trunc(+$(i).value)||0));
+function drawS(o){const r=calc(o,abs,$('wx').value,$('nt').checked),b=r.p.indexOf(Math.max(...r.p)),L=[];r.M.forEach((x,i)=>x.forEach((v,j)=>L.push([i,j,v])));L.sort((x,y)=>y[2]-x[2]);
+ const s=L.find(x=>reg(x[0],x[1])==b),ch=abs.length||$('wx').value!='정상'||$('nt').checked;head(o,r.p,s,o.date+' '+o.time+' 현지 시각');
  $('say').textContent=ch?`입력한 변수를 반영하면 ${o.home_ko} 승 ${pc(r.p[0])}, 무승부 ${pc(r.p[1])}, ${o.away_ko} 승 ${pc(r.p[2])}입니다. 변수가 없을 때의 ${pc(o.base_p[0])}, ${pc(o.base_p[1])}, ${pc(o.base_p[2])}에서 달라졌고, 기대득점은 ${r.lh.toFixed(1)} 대 ${r.la.toFixed(1)}, 유력 스코어는 ${s[0]}-${s[1]}입니다.`:o.comment;
- const mx=Math.max(.3,...o.drivers.map(d=>Math.abs(d[1])));
- $('drv').innerHTML=`<div class="row mut"><span></span><div style="display:flex;justify-content:space-between"><span>${esc(o.home_ko)}</span><span>${esc(o.away_ko)}</span></div><b></b></div>`+o.drivers.filter(d=>Math.abs(d[1])>=.01).map(([g,c])=>{const w=Math.abs(c)/mx*50;return`<div class="row"><span>${D.names[g]}</span><div class="tr"><i class="${c<0?'alt':'neg'}" style="left:${c<0?50:50-w}%;width:${w}%"></i><i class="mid" style="left:50%;background:none"></i></div><b>${Math.exp(Math.abs(c)).toFixed(2)}배</b></div>`}).join('');
+ drivers(o,D.names,.01,.3,c=>Math.exp(c).toFixed(2)+'배');
  $('top').innerHTML=L.slice(0,6).map(x=>row(x[0]+' : '+x[1],x[2]/L[0][2]*100,pc(x[2],1),x[0]<x[1]?'alt':'')).join('');
  let ov=0,bt=0;L.forEach(([i,j,v])=>{if(i+j>2)ov+=v;if(i&&j)bt+=v});$('ou').textContent=`3골 이상 ${pc(ov)}, 양 팀 모두 득점 ${pc(bt)}, 기대득점 ${r.lh.toFixed(2)} 대 ${r.la.toFixed(2)}`;
  for(const[i,v,u]of[['aiv','aim','%'],['arv','arp','%'],['apv','apo','%'],['mnv','mn','분']])$(i).textContent=$(v).value+u;
  $('abs').innerHTML=abs.map((a,i)=>`<li><span>${a.side=='home'?esc(o.home_ko):esc(o.away_ko)} ${{FW:'공격수',MF:'미드필더',DF:'수비수',GK:'골키퍼'}[a.role]}, 비중 ${pc(a.imp)}, 결장 확률 ${pc(a.p)}</span><button data-i="${i}">삭제</button></li>`).join('');$('add').disabled=abs.length>7;
- const n=i=>Math.max(0,Math.min(+$(i).max,Math.trunc(+$(i).value)||0)),q=live(r.lh,r.la,+$('mn').value,n('lh'),n('la'),n('rh'),n('ra'));
+ const q=live(r.lh,r.la,+$('mn').value,num('lh'),num('la'),num('rh'),num('ra'));
  $('lv').innerHTML=row(esc(o.home_ko)+' 승',q[0]*100,pc(q[0],1))+row('무승부',q[1]*100,pc(q[1],1))+row(esc(o.away_ko)+' 승',q[2]*100,pc(q[2],1),'alt')}
-function list(){$('mt').innerHTML=D.matches.map((o,i)=>[o,i]).filter(([o])=>!$('lg').value||o.div==$('lg').value).map(([o,i])=>`<option value="${i}">${o.date.slice(5)} ${esc(o.home_ko)} - ${esc(o.away_ko)}</option>`).join('')}
+const ST={'Out':'결장','Day-To-Day':'당일 결정','Questionable':'출전 불투명','Doubtful':'결장 유력','Injured Reserve':'부상자 명단','Suspension':'징계'};
+function drawG(o,g){const adj=+$('aj').value,r=calcG(o,adj,g),p=[r.p,0,1-r.p];head(o,p,r.s,kst(o.start)+' 한국 시간');
+ $('say').textContent=adj?`전력 조정 ${Math.abs(adj)}${g.sets?'세트':g.pt}을 ${adj>0?o.home_ko:o.away_ko} 쪽에 반영하면 ${o.home_ko} ${pc(r.p)}, ${o.away_ko} ${pc(1-r.p)}입니다. 조정 전에는 ${pc(o.p)}, ${pc(1-o.p)}였습니다. 예상 스코어는 ${r.s[0]} 대 ${r.s[1]}입니다.`:o.comment;
+ drivers(o,D.game_names,g.sd*.004,g.sd*.15,c=>c.toFixed(g.count||g.sets?2:1)+(g.sets?'세트':g.pt));
+ if(r.top){$('top').innerHTML=r.top.slice(0,6).map(x=>row(x[0]+' : '+x[1],x[2]/r.top[0][2]*100,pc(x[2],1),x[0]<x[1]?'alt':'')).join('')}
+ else{const E=[[-1e9,-15],[-15,-7.5],[-7.5,0],[0,7.5],[7.5,15],[15,1e9]],N=['15점 차 이상','8~15점 차','7점 차 이내'],v=E.map(([a,b])=>cdf((b-r.m)/g.sd)-cdf((a-r.m)/g.sd)),mx=Math.max(...v);
+  $('top').innerHTML=[5,4,3,2,1,0].map(i=>row((i>2?'홈 ':'원정 ')+N[i>2?5-i:i],v[i]/mx*100,pc(v[i],1),i<3?'alt':'')).join('')}
+ $('ou').textContent=g.sets?'':`양 팀 합계 예상 ${(r.h+r.a).toFixed(1)}${g.pt}`+(o.starters&&o.starters.some(x=>x)?`. 선발 ${g.starter}: ${o.starters.map(x=>x||'미정').join(' / ')}`:'');
+ $('ajv').textContent=adj?`${adj>0?o.home_ko:o.away_ko} +${Math.abs(adj)}${g.sets?'세트':g.pt}`:'없음';
+ $('inj').innerHTML=[0,1].map(i=>`<div><h3>${esc(i?o.away_ko:o.home_ko)}</h3>${o.inj[i].length?'<ul>'+o.inj[i].slice(0,14).map(j=>`<li>${esc(j.name)} <span class="mut">${esc(j.pos)} ${esc(ST[j.status]||j.status)}${j.back?', 복귀 예상 '+esc(j.back.slice(5)):''}</span></li>`).join('')+'</ul>'+(o.inj[i].length>14?`<p class="mut">외 ${o.inj[i].length-14}명</p>`:''):'<p class="mut">등록된 부상자 없음</p>'}</div>`).join('');
+ $('mnv').textContent=$('mn').value+g.unit;const w=liveG({...o,p:r.p,h:r.h,a:r.a},g,+$('mn').value,num('lh'),num('la'));
+ $('lv').innerHTML=row(esc(o.home_ko)+' 승',w*100,pc(w,1))+row(esc(o.away_ko)+' 승',(1-w)*100,pc(1-w,1),'alt')}
+const draw=()=>{const o=cur();if(o)soc()?drawS(o):drawG(o,G())};
+function list(){$('mt').innerHTML=list0().map((o,i)=>[o,i]).filter(([o])=>!soc()||!$('lg').value||o.div==$('lg').value).map(([o,i])=>`<option value="${i}">${soc()?o.date.slice(5):kst(o.start)} ${esc(o.home_ko)} - ${esc(o.away_ko)}</option>`).join('')}
+let calD=[];const cal=()=>{const W=$('cal').clientWidth,H=270,x=v=>40+v*(W-60),y=v=>H-34-v*(H-54);$('cal').innerHTML=[0,.25,.5,.75,1].map(t=>`<line x1="40" x2="${W-20}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="34" y="${y(t)+4}" text-anchor="end">${t*100}</text><text x="${x(t)}" y="${H-14}" text-anchor="middle">${t*100}%</text>`).join('')+`<line x1="${x(0)}" y1="${y(0)}" x2="${x(1)}" y2="${y(1)}" stroke="var(--mut)"/>`+calD.map(c=>`<circle cx="${x(c.pred)}" cy="${y(c.obs)}" r="6" fill="var(--bar)" stroke="var(--bg)" stroke-width="2"><title>예측 ${pc(c.pred,1)}, 실제 ${pc(c.obs,1)}, ${c.n}건</title></circle>`).join('')};
+function rows(R){$('rt').innerHTML=(all?R.rows:R.rows.slice(0,12)).map(r=>`<tr><td style="white-space:nowrap">${r.date?r.date.slice(5):kst(r.start).slice(0,8)}</td><td>${esc(r.home_ko)} - ${esc(r.away_ko)}</td><td>${r.score.join('-')}</td><td>${r.actual.join('-')}</td><td>${(r.p.map?r.p:[r.p,1-r.p]).map(v=>Math.round(v*100)).join('/')}</td><td>${r.exact?'스코어 적중':r.hit?'적중':'빗나감'}</td></tr>`).join('')}
+const LINES={soccer:'<path d="M600 0V500M0 110H150V390H0M1200 110H1050V390H1200M0 190H55V310H0M1200 190H1145V310H1200M150 200a62 62 0 0 1 0 100M1050 200a62 62 0 0 0 0 100"/><circle cx="600" cy="250" r="105"/>',
+nba:'<path d="M600 0V500M0 175H230V325H0M1200 175H970V325H1200M0 40H120A235 235 0 0 1 120 460H0M1200 40H1080A235 235 0 0 0 1080 460H1200"/><circle cx="600" cy="250" r="75"/><circle cx="230" cy="250" r="75"/><circle cx="970" cy="250" r="75"/>',
+nhl:'<path d="M600 0V500M390 0V500M810 0V500M90 0V500M1110 0V500"/><circle cx="600" cy="250" r="90"/><circle cx="230" cy="120" r="70"/><circle cx="230" cy="380" r="70"/><circle cx="970" cy="120" r="70"/><circle cx="970" cy="380" r="70"/>',
+mlb:'<path d="M600 470L380 250L600 30L820 250Z M600 470L100 -30M600 470L1100 -30"/><circle cx="600" cy="250" r="34"/>',
+nfl:'<path d="M100 0V500M200 0V500M300 0V500M400 0V500M500 0V500M600 0V500M700 0V500M800 0V500M900 0V500M1000 0V500M1100 0V500"/>'};LINES.wnba=LINES.nba;
+const FIELD={soccer:'#0b5a30',nba:'#8a3f12',wnba:'#8a3f12',nhl:'#0d4a78',mlb:'#1f5a2c',nfl:'#24521f'};
+function sport(){const c=$('sp').value,g=G(),s=soc();abs=[];all=false;$('pitch').style.background=FIELD[c]||'#3b3470';$('lines').innerHTML=LINES[c]||'';
+ for(const[i,v]of[['lg',s],['so',s],['gm',!s],['mnl',s||!g.sets]])$(i).hidden=!v;document.querySelectorAll('.rd').forEach(e=>e.hidden=!s);
+ $('th').textContent=s||g.count||g.sets?'스코어 확률':'점수 차 확률';$('dn').textContent=s?'평균적인 경기와 비교해 어느 팀 쪽으로 기대득점 비율을 움직였는지':'평균적인 경기와 비교해 예상 점수 차를 어느 팀 쪽으로 움직였는지';
+ $('an2').textContent=s?'결장·날씨의 영향 크기는 학습값이 아니라 가정값입니다. 공개 데이터에 과거 라인업 기록이 없어 검증하지 못했습니다.':'부상자 명단은 참고용이며 확률에 자동 반영되지 않습니다. 오래 빠진 선수의 공백은 최근 성적에 이미 일부 들어 있습니다. 새로 빠지는 주전이 있으면 아래에서 직접 조정하세요.';
+ if(!s){const m=g.sets?1.5:g.count?2:12;Object.assign($('aj'),{min:-m,max:m,step:g.count||g.sets?.1:.5});$('aj').value=0}
+ $('mn').max=s?90:g.length;$('mn').value=Math.round((s?90:g.length)*.66);for(const i of['lh','la'])$(i).max=s?15:g.sets?g.sets:250;$('lh').value=s||g.count||g.sets?0:70;$('la').value=s||g.count||g.sets?1:74;if(c=='nfl'){$('lh').value=14;$('la').value=17}
+ list();const m=s?D.metrics:g.metrics,R=s?D.review:g.review;$('ms').hidden=!m;
+ if(m){$('ph').textContent=`${m.model.n.toLocaleString()}경기 검증에서 ${pc(m.model.acc,1)}를 맞혔습니다`;
+ $('pp').textContent=s?`각 시즌을 그 이전 자료만으로 예측한 성적입니다. 배당이 있는 같은 경기에서 배당 시장의 적중률은 ${pc(m.same_matches.market.acc,1)}, 모델은 ${pc(m.same_matches.model.acc,1)}로 시장보다 아직 낮습니다. 베팅 수익을 기대할 근거가 되지 않습니다.`:`각 시즌을 그 이전 시즌 자료로 학습해 예측한 성적입니다. 점수 차는 평균 ${m.margin_mae.toFixed(1)}${g.pt} 빗나갔습니다. 이 종목은 배당 자료가 없어 시장과 비교하지 못했습니다. 베팅 근거로 쓰지 마세요.`;
+ $('figs').innerHTML=[[pc(m.baseline.acc,1),'항상 홈 승을 고를 때'],...m.confidence.filter(c=>c.min>=.5).map(c=>[pc(c.acc,1),`확률 ${pc(c.min)} 이상인 ${c.n.toLocaleString()}경기`]),...(s?[[pc(m.model.exact,1),'정확한 스코어 적중']]:[])].map(([a,b])=>`<div><div class="big">${a}</div><span>${b}</span></div>`).join('');
+ const im=Object.entries(m.importance).filter(([k])=>s||k!='starter'||g.starter).sort((a,b)=>b[1]-a[1]);$('imp').innerHTML=im.map(([k,v])=>row((s?D.names:D.game_names)[k],Math.max(0,v/im[0][1]*100),(v*1000).toFixed(1).replace('-0.0','0.0'))).join('');
+ $('in2').textContent=s?'결장·선발·전술·날씨·감독 교체는 데이터가 없어 측정하지 못했습니다. 휴식일은 리그 경기만으로 계산해 컵대회 피로가 빠져 있습니다.':'팀 전력과 공격·수비 효율은 서로 겹치는 정보라 둘을 묶어 보는 편이 정확합니다. 결장·전술·감독 교체는 측정하지 못했습니다.';calD=m.calibration;cal()}
+ $('rv').hidden=!R;if(R){$('rp').textContent=(s?`${R.replay?R.through+'까지의 자료만으로 재현한 예측':'경기 전에 저장한 예측'} `:'경기 전에 저장한 예측 ')+`${R.n}경기를 채점했습니다. 적중률은 ${pc(R.acc,1)}, 모델이 스스로 예상한 적중률은 ${pc(R.expected_acc,1)}입니다. `+(s?`스코어 적중은 ${pc(R.exact,1)}, 팀당 득점 오차는 평균 ${R.goal_err.toFixed(2)}골입니다. `:`점수 차 오차는 평균 ${R.err.toFixed(1)}${g.pt}입니다. `)+(R.z>2?'오차가 우연 범위를 벗어나 모델 재검증이 필요합니다.':'확률 오차는 우연 범위 안입니다.');$('more').textContent='전체 보기';$('more').hidden=R.rows.length<13;rows(R);$('more').onclick=()=>{all=!all;$('more').textContent=all?'접기':'전체 보기';rows(R)}}
+ $('ft').textContent=`반영된 결과: ${s?D.through:kst(g.through)+' (한국 시간) 경기'}까지. ${D.idle.length?'열흘 안에 경기가 없어 목록에서 빠진 종목: '+D.idle.map(x=>x.name+(x.acc?` (검증 적중률 ${pc(x.acc,1)})`:'')).join(', ')+'. ':''}자료: ${s?'Football-Data.co.uk 기반 공개 데이터셋(xgabora), openfootball':'ESPN 공개 데이터 또는 직접 입력한 CSV'}.`;draw()}
+$('sp').innerHTML=(D.matches.length?[['soccer','축구']]:[]).concat(Object.entries(D.games).map(([k,v])=>[k,v.name])).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('');
 $('lg').innerHTML='<option value="">전체 리그</option>'+Object.entries(D.leagues).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');$('wx').innerHTML=Object.keys(C.weather).map(w=>`<option>${w}</option>`).join('');
-list();$('lg').onchange=()=>{list();abs=[];draw()};$('mt').onchange=()=>{abs=[];draw()};
-for(const i of['aim','arp','apo','mn','lh','la','rh','ra','wx','nt'])$(i).oninput=draw;
+$('sp').onchange=sport;$('lg').onchange=()=>{list();abs=[];draw()};$('mt').onchange=()=>{abs=[];$('aj').value=0;draw()};
+for(const i of['aim','arp','apo','mn','lh','la','rh','ra','wx','nt','aj'])$(i).oninput=draw;$('ajr').onclick=()=>{$('aj').value=0;draw()};
 $('add').onclick=()=>{abs.push({side:$('asd').value,role:$('arl').value,imp:$('aim').value/100,rep:$('arp').value/100,p:$('apo').value/100});draw()};
 $('abs').onclick=e=>{if(e.target.dataset.i){abs.splice(+e.target.dataset.i,1);draw()}};
 $('rst').onclick=()=>{abs=[];$('wx').value='정상';$('nt').checked=false;draw()};
 $('copy').onclick=()=>navigator.clipboard.writeText($('say').textContent).then(()=>$('copy').textContent='복사했습니다',()=>$('copy').textContent='복사할 수 없습니다. 직접 선택해 주세요').then(()=>setTimeout(()=>$('copy').textContent='멘트 복사',2000));
-const m=D.metrics,sm=m.same_matches;
-$('ph').textContent=`${m.model.n.toLocaleString()}경기 검증에서 ${pc(m.model.acc,1)}를 맞혔습니다`;
-$('pp').textContent=`각 시즌을 그 이전 자료만으로 예측한 성적입니다. 배당이 있는 같은 경기에서 배당 시장의 적중률은 ${pc(sm.market.acc,1)}, 모델은 ${pc(sm.model.acc,1)}로 시장보다 아직 낮습니다. 베팅 수익을 기대할 근거가 되지 않습니다.`;
-$('figs').innerHTML=[[pc(m.baseline.acc,1),'항상 홈 승을 고를 때'],...m.confidence.filter(c=>c.min>=.5).map(c=>[pc(c.acc,1),`확률 ${pc(c.min)} 이상인 ${c.n.toLocaleString()}경기`]),[pc(m.model.exact,1),'정확한 스코어 적중']].map(([a,b])=>`<div><div class="big">${a}</div><span>${b}</span></div>`).join('');
-const im=Object.entries(m.importance).sort((a,b)=>b[1]-a[1]);$('imp').innerHTML=im.map(([g,v])=>row(D.names[g],Math.max(0,v/im[0][1]*100),(v*1000).toFixed(1).replace('-0.0','0.0'))).join('');
-const cal=()=>{const W=$('cal').clientWidth,H=270,x=v=>40+v*(W-60),y=v=>H-34-v*(H-54);$('cal').innerHTML=[0,.25,.5,.75,1].map(t=>`<line x1="40" x2="${W-20}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="34" y="${y(t)+4}" text-anchor="end">${t*100}</text><text x="${x(t)}" y="${H-14}" text-anchor="middle">${t*100}%</text>`).join('')+`<line x1="${x(0)}" y1="${y(0)}" x2="${x(1)}" y2="${y(1)}" stroke="var(--mut)"/>`+m.calibration.map(c=>`<circle cx="${x(c.pred)}" cy="${y(c.obs)}" r="6" fill="var(--bar)" stroke="var(--bg)" stroke-width="2"><title>예측 ${pc(c.pred,1)}, 실제 ${pc(c.obs,1)}, ${c.n}건</title></circle>`).join('')};const ro=new ResizeObserver(cal);ro.observe($('cal'));
-const R=D.review;if(!R)$('rv').hidden=true;else{$('rp').textContent=`${R.replay?R.through+'까지의 자료만으로 재현한 예측':'경기 전에 저장한 예측'} ${R.n}경기를 채점했습니다. 적중률 ${pc(R.acc,1)}로 모델이 스스로 예상한 ${pc(R.expected_acc,1)}보다 ${R.acc<R.expected_acc?'낮고':'높고'}, 스코어 적중은 ${pc(R.exact,1)}, 팀당 득점 오차는 평균 ${R.goal_err.toFixed(2)}골입니다. ${R.z>2?'오차가 우연 범위를 벗어나 모델 재검증이 필요합니다.':'확률 오차는 우연 범위 안입니다.'}`;
-const rows=()=>$('rt').innerHTML=(all?R.rows:R.rows.slice(0,12)).map(r=>`<tr><td style="white-space:nowrap">${r.date.slice(5)}</td><td>${esc(r.home_ko)} - ${esc(r.away_ko)}</td><td>${r.score.join('-')}</td><td>${r.actual.join('-')}</td><td>${r.p.map(v=>Math.round(v*100)).join('/')}</td><td>${r.exact?'스코어 적중':r.hit?'적중':'빗나감'}</td></tr>`).join('');rows();$('more').onclick=()=>{all=!all;$('more').textContent=all?'접기':'전체 보기';rows()}}
-$('ft').textContent=`반영된 경기 결과: ${D.through}까지. 이후 결과와 결장·이적 소식은 들어 있지 않습니다. 자료: Football-Data.co.uk 기반 공개 데이터셋(xgabora), openfootball.`;
-draw()}</script></body></html>
+const ro=new ResizeObserver(cal);ro.observe($('cal'));sport()}</script></body></html>

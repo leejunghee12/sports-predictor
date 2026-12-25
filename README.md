@@ -1,6 +1,27 @@
-# 축구 승부 예측 엔진
+# 스포츠 승부 예측 엔진
 
-유럽 5대 리그의 승·무·패 확률, 예상 스코어, 주요 변수, 중계 멘트를 만들고 실제 결과로 채점한다.
+축구(유럽 5대 리그), 농구(NBA·WNBA), 아이스하키(NHL), 야구(MLB), 미식축구(NFL)의 승리 확률,
+예상 스코어, 주요 변수, 중계 멘트를 만들고 실제 결과로 채점한다. 다른 종목은 CSV로 추가한다.
+
+    python -m predictor.cli daily                          # 전 종목 수집·학습·예측·채점·예측판
+    python -m predictor.cli games nba                      # 이틀 안의 NBA 예측과 중계 멘트
+    python -m predictor.cli games-live nba 닉스 스퍼스 --played 36 --score 88-80
+    python -m predictor.cli games-review                   # 농구·하키·야구·미식축구 채점
+
+## 종목 추가 (KBL, WKBL, KBO, V리그 등)
+
+`data/custom/`에 설정이 준비돼 있다. 같은 이름의 CSV를 넣고 `games-train`을 실행하면 된다.
+예: `data/custom/kbl.csv`
+
+    date,season,home,away,hs,as
+    2025-10-03,2026,서울 SK,창원 LG,78,81
+    2026-12-27,2027,부산 KCC,수원 KT,,
+
+`hs`,`as`는 홈·원정 점수(배구는 세트 수)이고, 예정 경기는 비워 둔다. 최소 200경기, 검증에는 4시즌 이상이 필요하다.
+선택 열: `neutral`(중립 1), `post`(플레이오프 1), `hp`,`ap`(홈·원정 선발투수).
+새 종목은 `kbl.json`을 본떠 설정 파일을 하나 더 만든다.
+
+## 축구
 
     pip install -r requirements.txt
     python -m predictor.cli fetch                 # 데이터 갱신
@@ -27,9 +48,13 @@
 | model.py | 포아송(Dixon-Coles) + 로지스틱 + 그래디언트 부스팅 결합 |
 | adjust.py | 결장·날씨·이동·중립 보정, 몬테카를로, 경기 중 재계산 |
 | engine.py | 예측 조립, 주요 변수, 중계 멘트 |
+| espn.py, arena.py, names.py | 농구·하키·야구·미식축구·추가 종목의 수집, 예측 엔진, 한국어 팀 이름 |
 | evaluate.py | 전진 검증, 배당 시장 비교, 요소별 중요도 |
 
 ## 한계
+
+- 농구·하키·야구·미식축구 자료는 ESPN의 비공식 공개 주소에서 받는다. 예고 없이 막히거나 바뀔 수 있다.
+- 부상자 명단은 화면과 멘트에만 나오고 확률에는 반영되지 않는다. 선발투수·골리는 반영된다.
 
 - 결장·라인업·날씨·이동 거리는 자동 수집하지 않는다. `--context` JSON으로 넣는다.
 - `adjust.py`의 결장·날씨·이동·퇴장 계수는 가정값이며 검증하지 못했다.

@@ -2,13 +2,17 @@
 import argparse
 import datetime as dt
 import json
+import os
 import pickle
 
 import numpy as np
 import pandas as pd
+from joblib import Parallel, delayed
 
 from . import data, evaluate, features
-from . import adjust
+from .names import ko as game_ko
+from .names import resolve as resolve_game
+from . import adjust, arena, espn
 from .adjust import live
 from .engine import predict_match
 from .model import Model
@@ -159,13 +163,93 @@ def cmd_live(a):
           f"  예상 최종 {r['score'][0]}-{r['score'][1]}")
 
 
+def cmd_games_train(a):
+    codes = a.sports or list(espn.all_sports())
+    for c in list(codes):
+        try:
+            if c in espn.SPORTS:
+                espn.fetch(c)
+            espn.load(c)
+        except (OSError, KeyError, ValueError) as e:  # 한 종목이 막혀도 나머지는 갱신한다
+            print(f"::warning::{c} 수집 실패, 이번에는 건너뜁니다: {e!r}")
+            codes.remove(c)
+    out = json.loads(arena.METRICS.read_text()) if arena.METRICS.exists() else {}
+    for c, r in zip(codes, Parallel(n_jobs=max(1, (os.cpu_count() or 2) - 1))(delayed(arena.train)(c) for c in codes)):
+        if c in out and r["through"] < out[c]["through"]:
+            raise SystemExit(f"중단: {c} 자료가 기존보다 오래됐습니다.")
+        out[c] = r
+        b = r["backtest"]
+        print(f"{espn.all_sports()[c].ko}: " + (f"검증 {b['model']['n']:,}경기 적중률 {b['model']['acc']:.1%} (항상 홈 {b['baseline']['acc']:.1%}), 점수차 오차 {b['margin_mae']:.1f}"
+              if b else "시즌이 4개 미만이라 검증하지 못했습니다."))
+    arena.METRICS.write_text(json.dumps(out, indent=1))
+
+
+def cmd_games(a):
+    sp = espn.all_sports()[a.sport]
+    _, ps = arena.upcoming(a.sport, a.days)
+    if a.home:
+        t = {o[k] for o in ps for k in ("home", "away")}
+        h, w = resolve_game(a.home, t), resolve_game(a.away, t)
+        ps = [o for o in ps if o["home"] == h and o["away"] == w]
+    if not ps:
+        raise SystemExit("해당 기간에 예정 경기가 없습니다.")
+    for o in ps:
+        t = pd.Timestamp(o["start"]).tz_convert("Asia/Seoul")
+        print(f"\n[{sp.ko}] 한국 시간 {t:%m-%d %H:%M}  {o['home_ko']} vs {o['away_ko']}\n  홈 승 {o['p']:.1%} · 원정 승 {1-o['p']:.1%}   예상 {o['score'][0]}-{o['score'][1]}")
+        print("  멘트:", o["comment"])
+    if a.save:
+        arena.save(ps)
+
+
+def cmd_games_live(a):
+    sp = espn.all_sports()[a.sport]
+    mdl, ps = arena.upcoming(a.sport, 30)
+    t = {o[k] for o in ps for k in ("home", "away")}
+    h, w = resolve_game(a.home, t), resolve_game(a.away, t)
+    o = next((o for o in ps if o["home"] == h and o["away"] == w), None)
+    if not o:
+        raise SystemExit("30일 안의 예정 경기에 없습니다.")
+    x, y = map(int, a.score.split("-"))
+    p = arena.live(sp, o, a.played, x, y, mdl.sd, mdl.disp)
+    print(f"{a.played:g}{sp.unit} {o['home_ko']} {x}-{y} {o['away_ko']}  홈 승 {p:.1%} · 원정 승 {1-p:.1%}")
+
+
+def cmd_games_review(a):
+    for c, sp in espn.all_sports().items():
+        r = arena.review(c) if a.sport in (None, c) else None
+        if r:
+            print(f"{sp.ko}: {r['n']}경기 적중률 {r['acc']:.1%} (모델 기대 {r['expected_acc']:.1%}), 점수차 오차 {r['err']:.1f}"
+                  + ("  모델 재검증 필요" if r["z"] > 2 else ""))
+
+
+def games_payload():
+    """예측판에 넣을 종목별 자료. 앞으로 열흘 안에 경기가 없는 종목은 쉬는 종목으로 표시."""
+    out, idle, met = {}, [], json.loads(arena.METRICS.read_text()) if arena.METRICS.exists() else {}
+    for c, sp in espn.all_sports().items():
+        if c not in met or not (espn.RAW / f"bundle_{c}.pkl").exists():
+            continue
+        mdl, ps = arena.upcoming(c, 10)
+        b = met[c]["backtest"]
+        if not ps:
+            idle.append({"name": sp.ko, "acc": b and b["model"]["acc"]})
+            continue
+        for o in ps:
+            for k in ("sport", "season", "home", "away", "id"):
+                del o[k]
+        rv = arena.review(c)
+        if rv:
+            rv["rows"] = [{"start": r["start"], "home_ko": game_ko(r["home"]), "away_ko": game_ko(r["away"]),
+                           **{k: r[k] for k in ("score", "actual", "p", "hit")}} for r in rv["rows"][:60]]
+        out[c] = {"name": sp.ko, "count": sp.count, "length": sp.length, "unit": sp.unit, "pt": sp.pt, "sets": sp.sets, "starter": sp.starter,
+                  "sd": mdl.sd, "disp": mdl.disp, "through": met[c]["through"], "matches": ps[:80], "metrics": b, "review": rv}
+    return out, idle
+
+
 def cmd_dashboard(a):
     b = bundle()
     fx = b["fixtures"]
     start = pd.Timestamp(a.start) if a.start else fx.date.min()
     fx = fx[(fx.date >= start) & (fx.date < start + pd.Timedelta(days=a.days))]
-    if fx.empty:
-        raise SystemExit("해당 기간의 예정 경기가 없습니다.")
     keep = ("div", "date", "time", "home_ko", "away_ko", "base_p", "base_lh", "base_la", "rho", "drivers", "form", "comment")
     ms = []
     for r in fx.to_dict("records"):
@@ -180,6 +264,10 @@ def cmd_dashboard(a):
     d = {"through": b["through"], "leagues": data.LEAGUES, "names": features.GROUP_KO, "matches": ms, "review": rv,
          "metrics": json.loads(METRICS.read_text()),
          "coef": {"absence": adjust.ABSENCE, "weather": adjust.WEATHER, "second_half": adjust.SECOND_HALF, "red": adjust.RED}}
+    d["games"], d["idle"] = games_payload()
+    d["game_names"] = arena.GROUP_KO
+    if not ms and not d["games"]:
+        raise SystemExit("해당 기간의 예정 경기가 없습니다.")
     js = json.dumps(d, ensure_ascii=False).replace("</", "<\\/")
     t = (data.ROOT / "predictor" / "template.html").read_text(encoding="utf-8")
     (data.ROOT / "dashboard.html").write_text(t.replace("/*DATA*/null", js), encoding="utf-8")
@@ -194,6 +282,11 @@ def cmd_daily(_):
     if through < before:  # 최신 소스를 못 받아 과거 자료로 되돌아간 경우
         raise SystemExit(f"중단: 받은 자료({through})가 기존({before})보다 오래됐습니다.")
     cmd_train(None)
+    main(["games-train"])
+    for c in espn.all_sports():
+        if (espn.RAW / f"bundle_{c}.pkl").exists():
+            arena.save(arena.upcoming(c, 3)[1])
+    main(["games-review"])
     today = dt.datetime.now(dt.UTC).date().isoformat()
     for argv in (["predict", "--start", today, "--days", "5", "--save"], ["review"], ["dashboard", "--start", today, "--days", "18"]):
         try:
@@ -219,6 +312,26 @@ def main(argv=None):
     p.add_argument("--save", action="store_true")
     p.set_defaults(f=cmd_predict)
     sp.add_parser("review", help="저장한 예측과 실제 결과 비교").set_defaults(f=cmd_review)
+    g = sp.add_parser("games-train", help="농구·하키·야구 등 수집과 학습")
+    g.add_argument("sports", nargs="*")
+    g.set_defaults(f=cmd_games_train)
+    g = sp.add_parser("games", help="농구·하키·야구 등 예측")
+    g.add_argument("sport", choices=list(espn.all_sports()))
+    g.add_argument("home", nargs="?")
+    g.add_argument("away", nargs="?")
+    g.add_argument("--days", type=int, default=2)
+    g.add_argument("--save", action="store_true")
+    g.set_defaults(f=cmd_games)
+    g = sp.add_parser("games-live", help="경기 중 승리 확률")
+    g.add_argument("sport", choices=list(espn.all_sports()))
+    g.add_argument("home")
+    g.add_argument("away")
+    g.add_argument("--played", type=float, default=0, help="지난 시간(분 또는 이닝). 세트제는 생략")
+    g.add_argument("--score", required=True)
+    g.set_defaults(f=cmd_games_live)
+    g = sp.add_parser("games-review", help="농구·하키·야구 등 채점")
+    g.add_argument("sport", nargs="?")
+    g.set_defaults(f=cmd_games_review)
     d = sp.add_parser("dashboard", help="예측판 HTML 생성")
     d.add_argument("--start")
     d.add_argument("--days", type=int, default=10)
