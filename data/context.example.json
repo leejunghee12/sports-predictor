@@ -1,0 +1,11 @@
+{
+  "아스널 vs 리즈": {
+    "absences": [
+      {"side": "home", "player": "주전 공격수(예시)", "role": "FW", "importance": 0.8, "p_out": 0.6, "replacement": 0.5}
+    ],
+    "weather": "폭우",
+    "travel_km": 300,
+    "neutral": false,
+    "new_manager": ""
+  }
+}
