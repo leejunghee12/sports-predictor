@@ -261,7 +261,7 @@ def cmd_games_live(a):
 
 def cmd_games_review(a):
     for c, sp in espn.all_sports().items():
-        r = arena.review(c) if a.sport in (None, c) else None
+        r = arena.review(c) if a.sport in (None, c) and (espn.RAW / f"games_{c}.csv").exists() else None
         if r:
             print(f"{sp.ko}: {r['n']}경기 적중률 {r['acc']:.1%} (모델 기대 {r['expected_acc']:.1%}), 점수차 오차 {r['err']:.1f}"
                   + ("  모델 재검증 필요" if r["z"] > 2 else ""))
