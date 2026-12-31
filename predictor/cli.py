@@ -3,6 +3,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import time
 import pickle
 
 import numpy as np
@@ -200,9 +201,16 @@ def _train(c):
 def cmd_games_train(a):
     codes = a.sports or list(espn.all_sports())
     for c in list(codes):
+        t = time.monotonic()
         try:
             if c in espn.SPORTS:
-                espn.fetch(c)
+                try:
+                    espn.fetch(c)
+                except (OSError, KeyError, ValueError) as e:
+                    if not (espn.RAW / f"games_{c}.csv").exists():
+                        raise
+                    print(f"::warning::{c} 수집 실패, 지난번 자료로 예측합니다: {e!r}")
+                print(f"{c} 수집 {time.monotonic() - t:.0f}초", flush=True)
             espn.load(c)
         except (OSError, KeyError, ValueError) as e:  # 한 종목이 막혀도 나머지는 갱신한다
             print(f"::warning::{c} 수집 실패, 이번에는 건너뜁니다: {e!r}")

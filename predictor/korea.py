@@ -7,6 +7,7 @@ KBO(koreabaseball.com)와 KOVO(kovo.co.kr)는 robots.txt로 자동 수집을 금
 import datetime as dt
 import gzip
 import html
+import http.client
 import json
 import re
 import time
@@ -31,7 +32,7 @@ def _call(url, headers, body=None, waits=(5, 20), pause=PAUSE, text=False):
                 b = r.read()
             b = gzip.decompress(b) if b[:2] == b"\x1f\x8b" else b
             return b.decode("utf-8") if text else json.loads(b)
-        except OSError as e:
+        except (OSError, http.client.HTTPException) as e:
             if wait is None or getattr(e, "code", 500) < 500 and e.code != 429:
                 raise
             time.sleep(wait)
@@ -125,13 +126,21 @@ def load_kleague():
     return d[done].reset_index(drop=True), todo.drop(columns=["hg", "ag"]).reset_index(drop=True)
 
 
-def _blocks(path, need, get):
-    """날짜 단위로 나눠 받는다. 받은 것은 바로 저장해 끊겨도 이어받고, need[날짜]가 참이면 이미 있어도 다시 받는다."""
-    old = pd.read_csv(path, dtype=str, keep_default_na=False) if path.exists() else pd.DataFrame(columns=["day", "rows"])
+BUDGET = 480  # 한 리그를 한 번에 받는 시간(초). 넘으면 받은 데까지 저장하고 다음 실행에서 이어받는다
+
+
+def _blocks(path, need, get, seed=None):
+    """날짜 단위로 나눠 받는다. 받은 것은 바로 저장해 끊겨도 이어받고, need[날짜]가 참이면 이미 있어도 다시 받는다.
+    seed는 저장된 기록이 없을 때 쓰는 저장소 안의 과거 기록이다."""
+    end = time.monotonic() + BUDGET
+    src = path if path.exists() else seed
+    old = pd.read_csv(src, dtype=str, keep_default_na=False) if src else pd.DataFrame(columns=["day", "rows"])
     got = dict(zip(old.day, old.rows))
     todo = [d for d, again in need.items() if again or d not in got]
     try:
         for i, d in enumerate(todo):
+            if time.monotonic() > end:
+                raise TimeoutError(f"{path.name}: {len(todo)}개 중 {i}개까지 받고 시간 제한으로 멈췄습니다.")
             got[d] = json.dumps(get(d), ensure_ascii=False)
             if i % 20 == 19:
                 _write(pd.DataFrame(sorted(got.items()), columns=["day", "rows"]), path)
@@ -238,7 +247,7 @@ def fetch_vleague(code, today=None):
                    waits=(61, 61, 61), pause=2.3)["events"] or []
         return [{"start": e["strTimestamp"], "home": e["strHomeTeam"], "away": e["strAwayTeam"], "hs": n(e["intHomeScore"]), "as": n(e["intAwayScore"])} for e in ev]
     gaps = set()
-    d = pd.DataFrame(parse_vleague(code, _blocks(RAW / f"games_{code}_days.csv", need, get), today, vleague_fix(code), gaps))
+    d = pd.DataFrame(parse_vleague(code, _blocks(RAW / f"games_{code}_days.csv", need, get, ROOT / "data" / "seed" / f"{code}_days.csv"), today, vleague_fix(code), gaps))
     gaps = [f"{x} {h} 대 {a}" for x, h, a in sorted(gaps)]
     (RAW / f"gaps_{code}.json").write_text(json.dumps(gaps, ensure_ascii=False), encoding="utf-8")
     if gaps:

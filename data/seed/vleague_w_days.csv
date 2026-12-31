@@ -1,0 +1,261 @@
+day,rows
+2024-10-19,"[{""start"": ""2024-10-19T07:00:00"", ""home"": ""Suwon Hyundai E&C Hillstate"", ""away"": ""Incheon Heungkuk Life Pink Spiders"", ""hs"": 1, ""as"": 3}]"
+2024-10-20,"[{""start"": ""2024-10-20T07:00:00"", ""home"": ""Daejeon Samsung Bluefangs"", ""away"": ""GS Caltex Seoul KIXX"", ""hs"": 3, ""as"": 0}]"
+2024-10-21,[]
+2024-10-22,"[{""start"": ""2024-10-22T10:00:00"", ""home"": ""Gimcheon Korea Expressway Hi-pass"", ""away"": ""Gwangju Pepper Bank"", ""hs"": 0, ""as"": 3}]"
+2024-10-23,"[{""start"": ""2024-10-23T10:00:00"", ""home"": ""Hwaseong IBK Altos"", ""away"": ""Suwon Hyundai E&C Hillstate"", ""hs"": 1, ""as"": 3}]"
+2024-10-24,"[{""start"": ""2024-10-24T10:00:00"", ""home"": ""Incheon Heungkuk Life Pink Spiders"", ""away"": ""GS Caltex Seoul KIXX"", ""hs"": 3, ""as"": 0}]"
+2024-10-25,"[{""start"": ""2024-10-25T10:00:00"", ""home"": ""Gwangju Pepper Bank"", ""away"": ""Daejeon Samsung Bluefangs"", ""hs"": 2, ""as"": 3}]"
+2024-10-26,"[{""start"": ""2024-10-26T07:00:00"", ""home"": ""Gimcheon Korea Expressway Hi-pass"", ""away"": ""Hwaseong IBK Altos"", ""hs"": 1, ""as"": 3}]"
+2024-10-27,"[{""start"": ""2024-10-27T07:00:00"", ""home"": ""GS Caltex Seoul KIXX"", ""away"": ""Suwon Hyundai E&C Hillstate"", ""hs"": 0, ""as"": 3}]"
+2024-10-28,[]
+2024-10-29,"[{""start"": ""2024-10-29T10:00:00"", ""home"": ""Incheon Heungkuk Life Pink Spiders"", ""away"": ""Gwangju Pepper Bank"", ""hs"": 3, ""as"": 1}]"
+2024-10-30,"[{""start"": ""2024-10-30T10:00:00"", ""home"": ""Daejeon Samsung Bluefangs"", ""away"": ""Hwaseong IBK Altos"", ""hs"": 2, ""as"": 3}]"
+2024-10-31,"[{""start"": ""2024-10-31T10:00:00"", ""home"": ""Suwon Hyundai E&C Hillstate"", ""away"": ""Gimcheon Korea Expressway Hi-pass"", ""hs"": 3, ""as"": 2}]"
+2024-11-01,"[{""start"": ""2024-11-01T10:00:00"", ""home"": ""Gwangju Pepper Bank"", ""away"": ""GS Caltex Seoul KIXX"", ""hs"": 1, ""as"": 3}]"
+2024-11-02,"[{""start"": ""2024-11-02T07:00:00"", ""home"": ""Hwaseong IBK Altos"", ""away"": ""Incheon Heungkuk Life Pink Spiders"", ""hs"": 0, ""as"": 3}]"
+2024-11-03,"[{""start"": ""2024-11-03T07:00:00"", ""home"": ""Gimcheon Korea Expressway Hi-pass"", ""away"": ""Daejeon Samsung Bluefangs"", ""hs"": 0, ""as"": 3}]"
+2024-11-04,[]
+2024-11-05,"[{""start"": ""2024-11-05T10:00:00"", ""home"": ""Suwon Hyundai E&C Hillstate"", ""away"": ""Gwangju Pepper Bank"", ""hs"": 3, ""as"": 1}]"
+2024-11-06,"[{""start"": ""2024-11-06T10:00:00"", ""home"": ""GS Caltex Seoul KIXX"", ""away"": ""Hwaseong IBK Altos"", ""hs"": 2, ""as"": 3}]"
+2024-11-07,"[{""start"": ""2024-11-07T10:00:00"", ""home"": ""Gimcheon Korea Expressway Hi-pass"", ""away"": ""Incheon Heungkuk Life Pink Spiders"", ""hs"": 1, ""as"": 3}]"
+2024-11-08,"[{""start"": ""2024-11-08T10:00:00"", ""home"": ""Daejeon Samsung Bluefangs"", ""away"": ""Suwon Hyundai E&C Hillstate"", ""hs"": 1, ""as"": 3}]"
+2024-11-09,"[{""start"": ""2024-11-09T07:00:00"", ""home"": ""Gwangju Pepper Bank"", ""away"": ""Hwaseong IBK Altos"", ""hs"": 0, ""as"": 3}]"
+2024-11-10,"[{""start"": ""2024-11-10T07:00:00"", ""home"": ""GS Caltex Seoul KIXX"", ""away"": ""Gimcheon Korea Expressway Hi-pass"", ""hs"": 1, ""as"": 3}]"
+2024-11-11,[]
+2024-11-12,"[{""start"": ""2024-11-12T10:00:00"", ""home"": ""Incheon Heungkuk Life Pink Spiders"", ""away"": ""Daejeon Samsung Bluefangs"", ""hs"": 3, ""as"": 2}]"
+2024-11-13,"[{""start"": ""2024-11-13T10:00:00"", ""home"": ""Gwangju Pepper Bank"", ""away"": ""Suwon Hyundai E&C Hillstate"", ""hs"": 0, ""as"": 3}]"
+2024-11-14,"[{""start"": ""2024-11-14T10:00:00"", ""home"": ""Hwaseong IBK Altos"", ""away"": ""GS Caltex Seoul KIXX"", ""hs"": 3, ""as"": 1}]"
+2024-11-15,"[{""start"": ""2024-11-15T10:00:00"", ""home"": ""Incheon Heungkuk Life Pink Spiders"", ""away"": ""Gimcheon Korea Expressway Hi-pass"", ""hs"": 3, ""as"": 1}]"
+2024-11-16,"[{""start"": ""2024-11-16T07:00:00"", ""home"": ""Suwon Hyundai E&C Hillstate"", ""away"": ""Daejeon Samsung Bluefangs"", ""hs"": 3, ""as"": 1}]"
+2024-11-17,"[{""start"": ""2024-11-17T07:00:00"", ""home"": ""Hwaseong IBK Altos"", ""away"": ""Gwangju Pepper Bank"", ""hs"": 3, ""as"": 0}]"
+2024-11-18,[]
+2024-11-19,"[{""start"": ""2024-11-19T10:00:00"", ""home"": ""Gimcheon Korea Expressway Hi-pass"", ""away"": ""GS Caltex Seoul KIXX"", ""hs"": 3, ""as"": 1}]"
+2024-11-20,"[{""start"": ""2024-11-20T10:00:00"", ""home"": ""Daejeon Samsung Bluefangs"", ""away"": ""Incheon Heungkuk Life Pink Spiders"", ""hs"": 0, ""as"": 3}]"
+2024-11-21,"[{""start"": ""2024-11-21T10:00:00"", ""home"": ""Suwon Hyundai E&C Hillstate"", ""away"": ""Hwaseong IBK Altos"", ""hs"": 2, ""as"": 3}]"
+2024-11-22,"[{""start"": ""2024-11-22T10:00:00"", ""home"": ""Gwangju Pepper Bank"", ""away"": ""Gimcheon Korea Expressway Hi-pass"", ""hs"": 3, ""as"": 2}]"
+2024-11-23,"[{""start"": ""2024-11-23T07:00:00"", ""home"": ""GS Caltex Seoul KIXX"", ""away"": ""Daejeon Samsung Bluefangs"", ""hs"": 2, ""as"": 3}]"
+2024-11-24,"[{""start"": ""2024-11-24T07:00:00"", ""home"": ""Incheon Heungkuk Life Pink Spiders"", ""away"": ""Suwon Hyundai E&C Hillstate"", ""hs"": 3, ""as"": 1}]"
+2024-11-25,[]
+2024-11-26,"[{""start"": ""2024-11-26T10:00:00"", ""home"": ""Gimcheon Korea Expressway Hi-pass"", ""away"": ""Hwaseong IBK Altos"", ""hs"": 0, ""as"": 3}]"
+2024-11-27,"[{""start"": ""2024-11-27T10:00:00"", ""home"": ""Daejeon Samsung Bluefangs"", ""away"": ""Gwangju Pepper Bank"", ""hs"": 1, ""as"": 3}]"
+2024-11-28,"[{""start"": ""2024-11-28T10:00:00"", ""home"": ""GS Caltex Seoul KIXX"", ""away"": ""Incheon Heungkuk Life Pink Spiders"", ""hs"": 1, ""as"": 3}]"
+2024-11-29,"[{""start"": ""2024-11-29T10:00:00"", ""home"": ""Gimcheon Korea Expressway Hi-pass"", ""away"": ""Suwon Hyundai E&C Hillstate"", ""hs"": 1, ""as"": 3}]"
+2024-11-30,"[{""start"": ""2024-11-30T07:00:00"", ""home"": ""Hwaseong IBK Altos"", ""away"": ""Daejeon Samsung Bluefangs"", ""hs"": 0, ""as"": 3}]"
+2024-12-01,"[{""start"": ""2024-12-01T07:00:00"", ""home"": ""Gwangju Pepper Bank"", ""away"": ""Incheon Heungkuk Life Pink Spiders"", ""hs"": 0, ""as"": 3}]"
+2024-12-02,[]
+2024-12-03,"[{""start"": ""2024-12-03T10:00:00"", ""home"": ""Suwon Hyundai E&C Hillstate"", ""away"": ""GS Caltex Seoul KIXX"", ""hs"": 3, ""as"": 0}]"
+2024-12-04,"[{""start"": ""2024-12-04T10:00:00"", ""home"": ""Daejeon Samsung Bluefangs"", ""away"": ""Gimcheon Korea Expressway Hi-pass"", ""hs"": 3, ""as"": 0}]"
+2024-12-05,"[{""start"": ""2024-12-05T10:00:00"", ""home"": ""Incheon Heungkuk Life Pink Spiders"", ""away"": ""Hwaseong IBK Altos"", ""hs"": 3, ""as"": 2}]"
+2024-12-06,"[{""start"": ""2024-12-06T10:00:00"", ""home"": ""Gwangju Pepper Bank"", ""away"": ""GS Caltex Seoul KIXX"", ""hs"": 3, ""as"": 1}]"
+2024-12-07,"[{""start"": ""2024-12-07T07:00:00"", ""home"": ""Gimcheon Korea Expressway Hi-pass"", ""away"": ""Daejeon Samsung Bluefangs"", ""hs"": 1, ""as"": 3}]"
+2024-12-08,"[{""start"": ""2024-12-08T07:00:00"", ""home"": ""Hwaseong IBK Altos"", ""away"": ""Suwon Hyundai E&C Hillstate"", ""hs"": 0, ""as"": 3}]"
+2024-12-09,[]
+2024-12-10,"[{""start"": ""2024-12-10T10:00:00"", ""home"": ""Incheon Heungkuk Life Pink Spiders"", ""away"": ""Gwangju Pepper Bank"", ""hs"": 3, ""as"": 0}]"
+2024-12-11,"[{""start"": ""2024-12-11T10:00:00"", ""home"": ""GS Caltex Seoul KIXX"", ""away"": ""Gimcheon Korea Expressway Hi-pass"", ""hs"": 2, ""as"": 3}]"
+2024-12-12,"[{""start"": ""2024-12-12T10:00:00"", ""home"": ""Daejeon Samsung Bluefangs"", ""away"": ""Suwon Hyundai E&C Hillstate"", ""hs"": 3, ""as"": 2}]"
+2024-12-13,"[{""start"": ""2024-12-13T10:00:00"", ""home"": ""Hwaseong IBK Altos"", ""away"": ""Incheon Heungkuk Life Pink Spiders"", ""hs"": 0, ""as"": 3}]"
+2024-12-14,"[{""start"": ""2024-12-14T07:00:00"", ""home"": ""Gwangju Pepper Bank"", ""away"": ""GS Caltex Seoul KIXX"", ""hs"": 3, ""as"": 0}]"
+2024-12-15,"[{""start"": ""2024-12-15T07:00:00"", ""home"": ""Suwon Hyundai E&C Hillstate"", ""away"": ""Gimcheon Korea Expressway Hi-pass"", ""hs"": 3, ""as"": 1}]"
+2024-12-16,[]
+2024-12-17,"[{""start"": ""2024-12-17T10:00:00"", ""home"": ""Incheon Heungkuk Life Pink Spiders"", ""away"": ""Daejeon Samsung Bluefangs"", ""hs"": 1, ""as"": 3}]"
+2024-12-18,"[{""start"": ""2024-12-18T10:00:00"", ""home"": ""GS Caltex Seoul KIXX"", ""away"": ""Hwaseong IBK Altos"", ""hs"": 1, ""as"": 3}]"
+2024-12-19,"[{""start"": ""2024-12-19T10:00:00"", ""home"": ""Gimcheon Korea Expressway Hi-pass"", ""away"": ""Gwangju Pepper Bank"", ""hs"": 3, ""as"": 2}]"
+2024-12-20,"[{""start"": ""2024-12-20T10:00:00"", ""home"": ""Suwon Hyundai E&C Hillstate"", ""away"": ""Incheon Heungkuk Life Pink Spiders"", ""hs"": 3, ""as"": 0}]"
+2024-12-21,"[{""start"": ""2024-12-21T07:00:00"", ""home"": ""Daejeon Samsung Bluefangs"", ""away"": ""GS Caltex Seoul KIXX"", ""hs"": 3, ""as"": 1}]"
+2024-12-22,"[{""start"": ""2024-12-22T07:00:00"", ""home"": ""Gwangju Pepper Bank"", ""away"": ""Hwaseong IBK Altos"", ""hs"": 1, ""as"": 3}]"
+2024-12-23,[]
+2024-12-24,"[{""start"": ""2024-12-24T10:00:00"", ""home"": ""Gimcheon Korea Expressway Hi-pass"", ""away"": ""Incheon Heungkuk Life Pink Spiders"", ""hs"": 3, ""as"": 0}]"
+2024-12-25,"[{""start"": ""2024-12-25T07:00:00"", ""home"": ""GS Caltex Seoul KIXX"", ""away"": ""Suwon Hyundai E&C Hillstate"", ""hs"": 0, ""as"": 3}]"
+2024-12-26,"[{""start"": ""2024-12-26T10:00:00"", ""home"": ""Gwangju Pepper Bank"", ""away"": ""Daejeon Samsung Bluefangs"", ""hs"": 2, ""as"": 3}]"
+2024-12-27,"[{""start"": ""2024-12-27T10:00:00"", ""home"": ""Hwaseong IBK Altos"", ""away"": ""Gimcheon Korea Expressway Hi-pass"", ""hs"": 3, ""as"": 0}]"
+2024-12-28,"[{""start"": ""2024-12-28T04:55:00"", ""home"": ""Incheon Heungkuk Life Pink Spiders"", ""away"": ""GS Caltex Seoul KIXX"", ""hs"": 3, ""as"": 0}]"
+2024-12-29,"[{""start"": ""2024-12-29T07:00:00"", ""home"": ""Gwangju Pepper Bank"", ""away"": ""Suwon Hyundai E&C Hillstate"", ""hs"": 3, ""as"": 2}]"
+2024-12-30,[]
+2024-12-31,"[{""start"": ""2024-12-31T10:00:00"", ""home"": ""Daejeon Samsung Bluefangs"", ""away"": ""Hwaseong IBK Altos"", ""hs"": 3, ""as"": 0}]"
+2025-01-01,[]
+2025-01-02,[]
+2025-01-03,[]
+2025-01-04,[]
+2025-01-05,[]
+2025-01-06,[]
+2025-01-07,"[{""start"": ""2025-01-07T10:00:00"", ""home"": ""GS Caltex Seoul KIXX"", ""away"": ""Incheon Heungkuk Life Pink Spiders"", ""hs"": 3, ""as"": 2}]"
+2025-01-08,"[{""start"": ""2025-01-08T10:00:00"", ""home"": ""Gimcheon Korea Expressway Hi-pass"", ""away"": ""Suwon Hyundai E&C Hillstate"", ""hs"": 2, ""as"": 3}]"
+2025-01-09,"[{""start"": ""2025-01-09T10:00:00"", ""home"": ""Hwaseong IBK Altos"", ""away"": ""Gwangju Pepper Bank"", ""hs"": 2, ""as"": 3}]"
+2025-01-10,"[{""start"": ""2025-01-10T10:00:00"", ""home"": ""GS Caltex Seoul KIXX"", ""away"": ""Daejeon Samsung Bluefangs"", ""hs"": 2, ""as"": 3}]"
+2025-01-11,"[{""start"": ""2025-01-11T07:00:00"", ""home"": ""Incheon Heungkuk Life Pink Spiders"", ""away"": ""Gimcheon Korea Expressway Hi-pass"", ""hs"": 2, ""as"": 3}]"
+2025-01-12,"[{""start"": ""2025-01-12T07:00:00"", ""home"": ""Suwon Hyundai E&C Hillstate"", ""away"": ""Gwangju Pepper Bank"", ""hs"": 1, ""as"": 3}]"
+2025-01-13,[]
+2025-01-14,"[{""start"": ""2025-01-14T10:00:00"", ""home"": ""Hwaseong IBK Altos"", ""away"": ""Daejeon Samsung Bluefangs"", ""hs"": 2, ""as"": 3}]"
+2025-01-15,"[{""start"": ""2025-01-15T10:00:00"", ""home"": ""Gimcheon Korea Expressway Hi-pass"", ""away"": ""GS Caltex Seoul KIXX"", ""hs"": 3, ""as"": 2}]"
+2025-01-16,"[{""start"": ""2025-01-16T10:00:00"", ""home"": ""Gwangju Pepper Bank"", ""away"": ""Incheon Heungkuk Life Pink Spiders"", ""hs"": 2, ""as"": 3}]"
+2025-01-17,"[{""start"": ""2025-01-17T10:00:00"", ""home"": ""Suwon Hyundai E&C Hillstate"", ""away"": ""Hwaseong IBK Altos"", ""hs"": 3, ""as"": 0}]"
+2025-01-18,"[{""start"": ""2025-01-18T07:00:00"", ""home"": ""Daejeon Samsung Bluefangs"", ""away"": ""Gimcheon Korea Expressway Hi-pass"", ""hs"": 3, ""as"": 0}]"
+2025-01-19,"[{""start"": ""2025-01-19T07:00:00"", ""home"": ""GS Caltex Seoul KIXX"", ""away"": ""Gwangju Pepper Bank"", ""hs"": 3, ""as"": 0}]"
+2025-01-20,[]
+2025-01-21,"[{""start"": ""2025-01-21T10:00:00"", ""home"": ""Incheon Heungkuk Life Pink Spiders"", ""away"": ""Hwaseong IBK Altos"", ""hs"": 3, ""as"": 1}]"
+2025-01-22,"[{""start"": ""2025-01-22T10:00:00"", ""home"": ""Suwon Hyundai E&C Hillstate"", ""away"": ""Daejeon Samsung Bluefangs"", ""hs"": 2, ""as"": 3}]"
+2025-01-23,"[{""start"": ""2025-01-23T10:00:00"", ""home"": ""Gwangju Pepper Bank"", ""away"": ""Gimcheon Korea Expressway Hi-pass"", ""hs"": 0, ""as"": 3}]"
+2025-01-24,"[{""start"": ""2025-01-24T10:00:00"", ""home"": ""Hwaseong IBK Altos"", ""away"": ""GS Caltex Seoul KIXX"", ""hs"": 2, ""as"": 3}]"
+2025-01-25,"[{""start"": ""2025-01-25T07:00:00"", ""home"": ""Incheon Heungkuk Life Pink Spiders"", ""away"": ""Suwon Hyundai E&C Hillstate"", ""hs"": 3, ""as"": 0}]"
+2025-01-26,"[{""start"": ""2025-01-26T07:00:00"", ""home"": ""Daejeon Samsung Bluefangs"", ""away"": ""Gwangju Pepper Bank"", ""hs"": 3, ""as"": 1}]"
+2025-01-27,[]
+2025-01-28,"[{""start"": ""2025-01-28T07:00:00"", ""home"": ""Gimcheon Korea Expressway Hi-pass"", ""away"": ""Hwaseong IBK Altos"", ""hs"": 3, ""as"": 0}]"
+2025-01-29,"[{""start"": ""2025-01-29T07:00:00"", ""home"": ""Suwon Hyundai E&C Hillstate"", ""away"": ""GS Caltex Seoul KIXX"", ""hs"": 3, ""as"": 0}]"
+2025-01-30,"[{""start"": ""2025-01-30T04:35:00"", ""home"": ""Daejeon Samsung Bluefangs"", ""away"": ""Incheon Heungkuk Life Pink Spiders"", ""hs"": 2, ""as"": 3}]"
+2025-01-31,"[{""start"": ""2025-01-31T10:00:00"", ""home"": ""Gwangju Pepper Bank"", ""away"": ""Hwaseong IBK Altos"", ""hs"": 1, ""as"": 3}]"
+2025-02-01,"[{""start"": ""2025-02-01T07:00:00"", ""home"": ""GS Caltex Seoul KIXX"", ""away"": ""Gimcheon Korea Expressway Hi-pass"", ""hs"": 3, ""as"": 1}]"
+2025-02-02,"[{""start"": ""2025-02-02T07:00:00"", ""home"": ""Incheon Heungkuk Life Pink Spiders"", ""away"": ""Daejeon Samsung Bluefangs"", ""hs"": 3, ""as"": 1}]"
+2025-02-03,[]
+2025-02-04,"[{""start"": ""2025-02-04T10:00:00"", ""home"": ""Hwaseong IBK Altos"", ""away"": ""Suwon Hyundai E&C Hillstate"", ""hs"": 1, ""as"": 3}]"
+2025-02-05,"[{""start"": ""2025-02-05T10:00:00"", ""home"": ""GS Caltex Seoul KIXX"", ""away"": ""Gwangju Pepper Bank"", ""hs"": 2, ""as"": 3}]"
+2025-02-06,"[{""start"": ""2025-02-06T10:00:00"", ""home"": ""Gimcheon Korea Expressway Hi-pass"", ""away"": ""Incheon Heungkuk Life Pink Spiders"", ""hs"": 0, ""as"": 3}]"
+2025-02-07,"[{""start"": ""2025-02-07T10:00:00"", ""home"": ""Daejeon Samsung Bluefangs"", ""away"": ""Suwon Hyundai E&C Hillstate"", ""hs"": 3, ""as"": 1}]"
+2025-02-08,"[{""start"": ""2025-02-08T07:00:00"", ""home"": ""GS Caltex Seoul KIXX"", ""away"": ""Hwaseong IBK Altos"", ""hs"": 3, ""as"": 0}]"
+2025-02-09,"[{""start"": ""2025-02-09T07:00:00"", ""home"": ""Incheon Heungkuk Life Pink Spiders"", ""away"": ""Gwangju Pepper Bank"", ""hs"": 3, ""as"": 0}]"
+2025-02-10,[]
+2025-02-11,"[{""start"": ""2025-02-11T10:00:00"", ""home"": ""Suwon Hyundai E&C Hillstate"", ""away"": ""Gimcheon Korea Expressway Hi-pass"", ""hs"": 1, ""as"": 3}]"
+2025-02-12,"[{""start"": ""2025-02-12T10:00:00"", ""home"": ""Daejeon Samsung Bluefangs"", ""away"": ""Hwaseong IBK Altos"", ""hs"": 3, ""as"": 0}]"
+2025-02-13,"[{""start"": ""2025-02-13T10:00:00"", ""home"": ""Incheon Heungkuk Life Pink Spiders"", ""away"": ""GS Caltex Seoul KIXX"", ""hs"": 3, ""as"": 1}]"
+2025-02-14,"[{""start"": ""2025-02-14T10:00:00"", ""home"": ""Suwon Hyundai E&C Hillstate"", ""away"": ""Gwangju Pepper Bank"", ""hs"": 3, ""as"": 0}]"
+2025-02-15,"[{""start"": ""2025-02-15T07:00:00"", ""home"": ""Gimcheon Korea Expressway Hi-pass"", ""away"": ""Daejeon Samsung Bluefangs"", ""hs"": 2, ""as"": 3}]"
+2025-02-16,"[{""start"": ""2025-02-16T07:00:00"", ""home"": ""Hwaseong IBK Altos"", ""away"": ""Incheon Heungkuk Life Pink Spiders"", ""hs"": 0, ""as"": 3}]"
+2025-02-17,[]
+2025-02-18,"[{""start"": ""2025-02-18T10:00:00"", ""home"": ""GS Caltex Seoul KIXX"", ""away"": ""Suwon Hyundai E&C Hillstate"", ""hs"": 3, ""as"": 2}]"
+2025-02-19,"[{""start"": ""2025-02-19T10:00:00"", ""home"": ""Gwangju Pepper Bank"", ""away"": ""Daejeon Samsung Bluefangs"", ""hs"": 3, ""as"": 0}]"
+2025-02-20,"[{""start"": ""2025-02-20T10:00:00"", ""home"": ""Hwaseong IBK Altos"", ""away"": ""Gimcheon Korea Expressway Hi-pass"", ""hs"": 0, ""as"": 3}]"
+2025-02-21,"[{""start"": ""2025-02-21T10:00:00"", ""home"": ""Suwon Hyundai E&C Hillstate"", ""away"": ""Incheon Heungkuk Life Pink Spiders"", ""hs"": 0, ""as"": 3}]"
+2025-02-22,"[{""start"": ""2025-02-22T07:00:00"", ""home"": ""Daejeon Samsung Bluefangs"", ""away"": ""GS Caltex Seoul KIXX"", ""hs"": 3, ""as"": 0}]"
+2025-02-23,"[{""start"": ""2025-02-23T07:00:00"", ""home"": ""Gimcheon Korea Expressway Hi-pass"", ""away"": ""Gwangju Pepper Bank"", ""hs"": 3, ""as"": 2}]"
+2025-02-24,[]
+2025-02-25,"[{""start"": ""2025-02-25T10:00:00"", ""home"": ""Incheon Heungkuk Life Pink Spiders"", ""away"": ""Hwaseong IBK Altos"", ""hs"": 3, ""as"": 1}]"
+2025-02-26,"[{""start"": ""2025-02-26T10:00:00"", ""home"": ""GS Caltex Seoul KIXX"", ""away"": ""Daejeon Samsung Bluefangs"", ""hs"": 3, ""as"": 1}]"
+2025-02-27,"[{""start"": ""2025-02-27T10:00:00"", ""home"": ""Gimcheon Korea Expressway Hi-pass"", ""away"": ""Suwon Hyundai E&C Hillstate"", ""hs"": 3, ""as"": 1}]"
+2025-02-28,"[{""start"": ""2025-02-28T10:00:00"", ""home"": ""Hwaseong IBK Altos"", ""away"": ""Gwangju Pepper Bank"", ""hs"": 3, ""as"": 0}]"
+2025-03-01,"[{""start"": ""2025-03-01T05:00:00"", ""home"": ""Daejeon Samsung Bluefangs"", ""away"": ""Incheon Heungkuk Life Pink Spiders"", ""hs"": 3, ""as"": 2}]"
+2025-03-02,"[{""start"": ""2025-03-02T07:00:00"", ""home"": ""Suwon Hyundai E&C Hillstate"", ""away"": ""GS Caltex Seoul KIXX"", ""hs"": 1, ""as"": 3}]"
+2025-03-03,"[{""start"": ""2025-03-03T07:00:00"", ""home"": ""Gwangju Pepper Bank"", ""away"": ""Gimcheon Korea Expressway Hi-pass"", ""hs"": 2, ""as"": 3}]"
+2025-03-04,[]
+2025-03-05,"[{""start"": ""2025-03-05T10:00:00"", ""home"": ""Hwaseong IBK Altos"", ""away"": ""Daejeon Samsung Bluefangs"", ""hs"": 3, ""as"": 0}]"
+2025-03-06,"[{""start"": ""2025-03-06T10:00:00"", ""home"": ""Incheon Heungkuk Life Pink Spiders"", ""away"": ""Suwon Hyundai E&C Hillstate"", ""hs"": 1, ""as"": 3}]"
+2025-03-07,"[{""start"": ""2025-03-07T10:00:00"", ""home"": ""GS Caltex Seoul KIXX"", ""away"": ""Gwangju Pepper Bank"", ""hs"": 3, ""as"": 2}]"
+2025-03-08,"[{""start"": ""2025-03-08T07:00:00"", ""home"": ""Hwaseong IBK Altos"", ""away"": ""Gimcheon Korea Expressway Hi-pass"", ""hs"": 2, ""as"": 3}]"
+2025-03-09,"[{""start"": ""2025-03-09T07:00:00"", ""home"": ""Suwon Hyundai E&C Hillstate"", ""away"": ""Daejeon Samsung Bluefangs"", ""hs"": 3, ""as"": 0}]"
+2025-03-10,[]
+2025-03-11,"[{""start"": ""2025-03-11T10:00:00"", ""home"": ""Gwangju Pepper Bank"", ""away"": ""Incheon Heungkuk Life Pink Spiders"", ""hs"": 3, ""as"": 2}]"
+2025-03-12,"[{""start"": ""2025-03-12T10:00:00"", ""home"": ""Gimcheon Korea Expressway Hi-pass"", ""away"": ""GS Caltex Seoul KIXX"", ""hs"": 3, ""as"": 2}]"
+2025-03-13,"[{""start"": ""2025-03-13T10:00:00"", ""home"": ""Suwon Hyundai E&C Hillstate"", ""away"": ""Hwaseong IBK Altos"", ""hs"": 1, ""as"": 3}]"
+2025-03-14,"[{""start"": ""2025-03-14T10:00:00"", ""home"": ""Daejeon Samsung Bluefangs"", ""away"": ""Gwangju Pepper Bank"", ""hs"": 3, ""as"": 0}]"
+2025-03-15,"[{""start"": ""2025-03-15T07:00:00"", ""home"": ""Incheon Heungkuk Life Pink Spiders"", ""away"": ""Gimcheon Korea Expressway Hi-pass"", ""hs"": 3, ""as"": 1}]"
+2025-03-16,"[{""start"": ""2025-03-16T07:00:00"", ""home"": ""Hwaseong IBK Altos"", ""away"": ""GS Caltex Seoul KIXX"", ""hs"": 1, ""as"": 3}]"
+2025-03-17,[]
+2025-03-18,"[{""start"": ""2025-03-18T10:00:00"", ""home"": ""Gwangju Pepper Bank"", ""away"": ""Suwon Hyundai E&C Hillstate"", ""hs"": 1, ""as"": 3}]"
+2025-03-19,"[{""start"": ""2025-03-19T10:00:00"", ""home"": ""Daejeon Samsung Bluefangs"", ""away"": ""Gimcheon Korea Expressway Hi-pass"", ""hs"": 2, ""as"": 3}]"
+2025-03-20,"[{""start"": ""2025-03-20T10:00:00"", ""home"": ""GS Caltex Seoul KIXX"", ""away"": ""Incheon Heungkuk Life Pink Spiders"", ""hs"": 3, ""as"": 0}]"
+2025-03-21,[]
+2025-03-22,[]
+2025-03-23,[]
+2025-03-24,[]
+2025-03-25,"[{""start"": ""2025-03-25T10:00:00"", ""home"": ""Suwon Hyundai E&C Hillstate"", ""away"": ""Daejeon Samsung Bluefangs"", ""hs"": 0, ""as"": 3}]"
+2025-03-26,[]
+2025-03-27,"[{""start"": ""2025-03-27T10:00:00"", ""home"": ""Daejeon Samsung Bluefangs"", ""away"": ""Suwon Hyundai E&C Hillstate"", ""hs"": 0, ""as"": 3}]"
+2025-03-28,[]
+2025-03-29,"[{""start"": ""2025-03-29T05:00:00"", ""home"": ""Suwon Hyundai E&C Hillstate"", ""away"": ""Daejeon Samsung Bluefangs"", ""hs"": 1, ""as"": 3}]"
+2025-03-30,[]
+2025-03-31,"[{""start"": ""2025-03-31T10:00:00"", ""home"": ""Incheon Heungkuk Life Pink Spiders"", ""away"": ""Daejeon Samsung Bluefangs"", ""hs"": 3, ""as"": 0}]"
+2025-04-01,[]
+2025-04-02,"[{""start"": ""2025-04-02T10:00:00"", ""home"": ""Incheon Heungkuk Life Pink Spiders"", ""away"": ""Daejeon Samsung Bluefangs"", ""hs"": 3, ""as"": 2}]"
+2025-04-03,[]
+2025-04-04,"[{""start"": ""2025-04-04T10:00:00"", ""home"": ""Daejeon Samsung Bluefangs"", ""away"": ""Incheon Heungkuk Life Pink Spiders"", ""hs"": 3, ""as"": 2}]"
+2025-04-05,[]
+2025-04-06,"[{""start"": ""2025-04-06T05:00:00"", ""home"": ""Daejeon Samsung Bluefangs"", ""away"": ""Incheon Heungkuk Life Pink Spiders"", ""hs"": 3, ""as"": 2}]"
+2025-04-07,[]
+2025-04-08,"[{""start"": ""2025-04-08T10:00:00"", ""home"": ""Incheon Heungkuk Life Pink Spiders"", ""away"": ""Daejeon Samsung Bluefangs"", ""hs"": 3, ""as"": 2}]"
+2025-04-09,[]
+2025-04-10,[]
+2026-10-17,[]
+2026-10-18,[]
+2026-10-19,[]
+2026-10-20,[]
+2026-10-21,[]
+2026-10-22,[]
+2026-10-23,[]
+2026-10-24,[]
+2026-10-25,[]
+2026-10-26,[]
+2026-10-27,[]
+2026-10-28,[]
+2026-10-29,[]
+2026-10-30,[]
+2026-10-31,"[{""start"": ""2026-10-31T07:00:00"", ""home"": ""GS Caltex Seoul KIXX"", ""away"": ""Gimcheon Korea Expressway Hi-pass"", ""hs"": 3, ""as"": 0}]"
+2026-11-01,"[{""start"": ""2026-11-01T07:00:00"", ""home"": ""Incheon Heungkuk Life Pink Spiders"", ""away"": ""Gwangju Pepper Bank"", ""hs"": null, ""as"": null}]"
+2026-11-02,[]
+2026-11-03,"[{""start"": ""2026-11-03T10:00:00"", ""home"": ""Hwaseong IBK Altos"", ""away"": ""Suwon Hyundai E&C Hillstate"", ""hs"": 3, ""as"": 0}]"
+2026-11-04,"[{""start"": ""2026-11-04T10:00:00"", ""home"": ""Incheon Heungkuk Life Pink Spiders"", ""away"": ""Daejeon KGC"", ""hs"": null, ""as"": null}, {""start"": ""2026-11-04T10:00:00"", ""home"": ""Incheon Heungkuk Life Pink Spiders"", ""away"": ""Daejeon Samsung Bluefangs"", ""hs"": 3, ""as"": 0}]"
+2026-11-05,"[{""start"": ""2026-11-05T10:00:00"", ""home"": ""Gwangju Pepper Bank"", ""away"": ""Gimcheon Korea Expressway Hi-pass"", ""hs"": null, ""as"": null}]"
+2026-11-06,"[{""start"": ""2026-11-06T10:00:00"", ""home"": ""Hwaseong IBK Altos"", ""away"": ""GS Caltex Seoul KIXX"", ""hs"": 3, ""as"": 1}]"
+2026-11-07,"[{""start"": ""2026-11-07T07:00:00"", ""home"": ""Daejeon KGC"", ""away"": ""Suwon Hyundai E&C Hillstate"", ""hs"": null, ""as"": null}, {""start"": ""2026-11-07T07:00:00"", ""home"": ""Daejeon Samsung Bluefangs"", ""away"": ""Suwon Hyundai E&C Hillstate"", ""hs"": 3, ""as"": 1}]"
+2026-11-08,"[{""start"": ""2026-11-08T07:00:00"", ""home"": ""Gimcheon Korea Expressway Hi-pass"", ""away"": ""Incheon Heungkuk Life Pink Spiders"", ""hs"": 3, ""as"": 1}]"
+2026-11-09,[]
+2026-11-10,"[{""start"": ""2026-11-10T10:00:00"", ""home"": ""Gwangju Pepper Bank"", ""away"": ""Hwaseong IBK Altos"", ""hs"": null, ""as"": null}]"
+2026-11-11,"[{""start"": ""2026-11-11T10:00:00"", ""home"": ""Suwon Hyundai E&C Hillstate"", ""away"": ""GS Caltex Seoul KIXX"", ""hs"": 0, ""as"": 3}]"
+2026-11-12,"[{""start"": ""2026-11-12T10:00:00"", ""home"": ""Daejeon KGC"", ""away"": ""Gimcheon Korea Expressway Hi-pass"", ""hs"": null, ""as"": null}, {""start"": ""2026-11-12T10:00:00"", ""home"": ""Daejeon Samsung Bluefangs"", ""away"": ""Gimcheon Korea Expressway Hi-pass"", ""hs"": 0, ""as"": 3}]"
+2026-11-13,"[{""start"": ""2026-11-13T10:00:00"", ""home"": ""Hwaseong IBK Altos"", ""away"": ""Incheon Heungkuk Life Pink Spiders"", ""hs"": 3, ""as"": 0}]"
+2026-11-14,"[{""start"": ""2026-11-14T07:00:00"", ""home"": ""GS Caltex Seoul KIXX"", ""away"": ""Gwangju Pepper Bank"", ""hs"": null, ""as"": null}]"
+2026-11-15,"[{""start"": ""2026-11-15T07:00:00"", ""home"": ""Suwon Hyundai E&C Hillstate"", ""away"": ""Gimcheon Korea Expressway Hi-pass"", ""hs"": 0, ""as"": 3}]"
+2026-11-16,[]
+2026-11-17,"[{""start"": ""2026-11-17T10:00:00"", ""home"": ""Hwaseong IBK Altos"", ""away"": ""Daejeon KGC"", ""hs"": null, ""as"": null}, {""start"": ""2026-11-17T10:00:00"", ""home"": ""Hwaseong IBK Altos"", ""away"": ""Daejeon Samsung Bluefangs"", ""hs"": 1, ""as"": 3}]"
+2026-11-18,"[{""start"": ""2026-11-18T10:00:00"", ""home"": ""Gwangju Pepper Bank"", ""away"": ""Suwon Hyundai E&C Hillstate"", ""hs"": null, ""as"": null}]"
+2026-11-19,"[{""start"": ""2026-11-19T10:00:00"", ""home"": ""Incheon Heungkuk Life Pink Spiders"", ""away"": ""GS Caltex Seoul KIXX"", ""hs"": 1, ""as"": 3}]"
+2026-11-20,"[{""start"": ""2026-11-20T10:00:00"", ""home"": ""Gimcheon Korea Expressway Hi-pass"", ""away"": ""Hwaseong IBK Altos"", ""hs"": 3, ""as"": 1}]"
+2026-11-21,"[{""start"": ""2026-11-21T07:00:00"", ""home"": ""Gwangju Pepper Bank"", ""away"": ""Daejeon KGC"", ""hs"": null, ""as"": null}]"
+2026-11-22,"[{""start"": ""2026-11-22T05:00:00"", ""home"": ""Suwon Hyundai E&C Hillstate"", ""away"": ""Incheon Heungkuk Life Pink Spiders"", ""hs"": 3, ""as"": 0}]"
+2026-11-23,[]
+2026-11-24,"[{""start"": ""2026-11-24T10:00:00"", ""home"": ""Daejeon KGC"", ""away"": ""GS Caltex Seoul KIXX"", ""hs"": null, ""as"": null}, {""start"": ""2026-11-24T10:00:00"", ""home"": ""Daejeon Samsung Bluefangs"", ""away"": ""GS Caltex Seoul KIXX"", ""hs"": 1, ""as"": 3}]"
+2026-11-25,"[{""start"": ""2026-11-25T10:00:00"", ""home"": ""Hwaseong IBK Altos"", ""away"": ""Gimcheon Korea Expressway Hi-pass"", ""hs"": 0, ""as"": 3}]"
+2026-11-26,"[{""start"": ""2026-11-26T10:00:00"", ""home"": ""Suwon Hyundai E&C Hillstate"", ""away"": ""Gwangju Pepper Bank"", ""hs"": null, ""as"": null}]"
+2026-11-27,"[{""start"": ""2026-11-27T10:00:00"", ""home"": ""Incheon Heungkuk Life Pink Spiders"", ""away"": ""GS Caltex Seoul KIXX"", ""hs"": 0, ""as"": 3}]"
+2026-11-28,"[{""start"": ""2026-11-28T07:00:00"", ""home"": ""Daejeon KGC"", ""away"": ""Hwaseong IBK Altos"", ""hs"": null, ""as"": null}, {""start"": ""2026-11-28T07:00:00"", ""home"": ""Daejeon Samsung Bluefangs"", ""away"": ""Hwaseong IBK Altos"", ""hs"": 0, ""as"": 3}]"
+2026-11-29,"[{""start"": ""2026-11-29T07:00:00"", ""home"": ""Gwangju Pepper Bank"", ""away"": ""Gimcheon Korea Expressway Hi-pass"", ""hs"": null, ""as"": null}]"
+2026-11-30,[]
+2026-12-01,"[{""start"": ""2026-12-01T10:00:00"", ""home"": ""Incheon Heungkuk Life Pink Spiders"", ""away"": ""Suwon Hyundai E&C Hillstate"", ""hs"": 3, ""as"": 1}]"
+2026-12-02,"[{""start"": ""2026-12-02T10:00:00"", ""home"": ""Gimcheon Korea Expressway Hi-pass"", ""away"": ""Daejeon KGC"", ""hs"": null, ""as"": null}, {""start"": ""2026-12-02T10:00:00"", ""home"": ""Gimcheon Korea Expressway Hi-pass"", ""away"": ""Daejeon Samsung Bluefangs"", ""hs"": 3, ""as"": 1}]"
+2026-12-03,"[{""start"": ""2026-12-03T10:00:00"", ""home"": ""GS Caltex Seoul KIXX"", ""away"": ""Hwaseong IBK Altos"", ""hs"": 3, ""as"": 2}]"
+2026-12-04,"[{""start"": ""2026-12-04T10:00:00"", ""home"": ""Gwangju Pepper Bank"", ""away"": ""Incheon Heungkuk Life Pink Spiders"", ""hs"": 0, ""as"": 3}]"
+2026-12-05,"[{""start"": ""2026-12-05T07:00:00"", ""home"": ""Daejeon KGC"", ""away"": ""Suwon Hyundai E&C Hillstate"", ""hs"": null, ""as"": null}, {""start"": ""2026-12-05T07:00:00"", ""home"": ""Daejeon Samsung Bluefangs"", ""away"": ""Suwon Hyundai E&C Hillstate"", ""hs"": 0, ""as"": 3}]"
+2026-12-06,"[{""start"": ""2026-12-06T07:00:00"", ""home"": ""Gimcheon Korea Expressway Hi-pass"", ""away"": ""GS Caltex Seoul KIXX"", ""hs"": 1, ""as"": 3}]"
+2026-12-07,[]
+2026-12-08,"[{""start"": ""2026-12-08T10:00:00"", ""home"": ""Incheon Heungkuk Life Pink Spiders"", ""away"": ""Hwaseong IBK Altos"", ""hs"": 1, ""as"": 3}]"
+2026-12-09,"[{""start"": ""2026-12-09T10:00:00"", ""home"": ""Daejeon KGC"", ""away"": ""Gwangju Pepper Bank"", ""hs"": 1, ""as"": 3}]"
+2026-12-10,"[{""start"": ""2026-12-10T10:00:00"", ""home"": ""GS Caltex Seoul KIXX"", ""away"": ""Suwon Hyundai E&C Hillstate"", ""hs"": 0, ""as"": 3}]"
+2026-12-11,"[{""start"": ""2026-12-11T10:00:00"", ""home"": ""Incheon Heungkuk Life Pink Spiders"", ""away"": ""Gimcheon Korea Expressway Hi-pass"", ""hs"": 3, ""as"": 2}]"
+2026-12-12,"[{""start"": ""2026-12-12T07:00:00"", ""home"": ""Hwaseong IBK Altos"", ""away"": ""Gwangju Pepper Bank"", ""hs"": null, ""as"": null}]"
+2026-12-13,"[{""start"": ""2026-12-13T07:00:00"", ""home"": ""Daejeon KGC"", ""away"": ""GS Caltex Seoul KIXX"", ""hs"": 3, ""as"": 1}, {""start"": ""2026-12-13T07:00:00"", ""home"": ""Daejeon Samsung Bluefangs"", ""away"": ""GS Caltex Seoul KIXX"", ""hs"": 3, ""as"": 1}]"
+2026-12-14,[]
+2026-12-15,"[{""start"": ""2026-12-15T10:00:00"", ""home"": ""Gimcheon Korea Expressway Hi-pass"", ""away"": ""Suwon Hyundai E&C Hillstate"", ""hs"": 3, ""as"": 1}]"
+2026-12-16,"[{""start"": ""2026-12-16T10:00:00"", ""home"": ""Daejeon KGC"", ""away"": ""Incheon Heungkuk Life Pink Spiders"", ""hs"": 3, ""as"": 1}, {""start"": ""2026-12-16T10:00:00"", ""home"": ""Daejeon Samsung Bluefangs"", ""away"": ""Incheon Heungkuk Life Pink Spiders"", ""hs"": 3, ""as"": 1}]"
+2026-12-17,"[{""start"": ""2026-12-17T10:00:00"", ""home"": ""Gwangju Pepper Bank"", ""away"": ""GS Caltex Seoul KIXX"", ""hs"": 0, ""as"": 3}]"
+2026-12-18,"[{""start"": ""2026-12-18T10:00:00"", ""home"": ""Hwaseong IBK Altos"", ""away"": ""Suwon Hyundai E&C Hillstate"", ""hs"": 3, ""as"": 0}]"
+2026-12-19,"[{""start"": ""2026-12-19T07:00:00"", ""home"": ""Gimcheon Korea Expressway Hi-pass"", ""away"": ""Incheon Heungkuk Life Pink Spiders"", ""hs"": 3, ""as"": 2}]"
+2026-12-20,"[{""start"": ""2026-12-20T07:00:00"", ""home"": ""Gwangju Pepper Bank"", ""away"": ""Daejeon KGC"", ""hs"": 2, ""as"": 3}]"
+2026-12-21,[]
+2026-12-22,"[{""start"": ""2026-12-22T10:00:00"", ""home"": ""GS Caltex Seoul KIXX"", ""away"": ""Gimcheon Korea Expressway Hi-pass"", ""hs"": 0, ""as"": 3}]"
+2026-12-23,"[{""start"": ""2026-12-23T10:00:00"", ""home"": ""Suwon Hyundai E&C Hillstate"", ""away"": ""Hwaseong IBK Altos"", ""hs"": 3, ""as"": 1}]"
+2026-12-24,"[{""start"": ""2026-12-24T10:00:00"", ""home"": ""Incheon Heungkuk Life Pink Spiders"", ""away"": ""Gwangju Pepper Bank"", ""hs"": 3, ""as"": 1}]"
+2026-12-25,"[{""start"": ""2026-12-25T07:00:00"", ""home"": ""Daejeon Samsung Bluefangs"", ""away"": ""GS Caltex Seoul KIXX"", ""hs"": 0, ""as"": 3}, {""start"": ""2026-12-25T07:00:00"", ""home"": ""Daejeon KGC"", ""away"": ""GS Caltex Seoul KIXX"", ""hs"": 0, ""as"": 3}]"
+2026-12-26,"[{""start"": ""2026-12-26T07:00:00"", ""home"": ""Gimcheon Korea Expressway Hi-pass"", ""away"": ""Hwaseong IBK Altos"", ""hs"": 3, ""as"": 0}]"
+2026-12-27,"[{""start"": ""2026-12-27T07:00:00"", ""home"": ""Gwangju Pepper Bank"", ""away"": ""Suwon Hyundai E&C Hillstate"", ""hs"": 3, ""as"": 2}]"
+2026-12-28,[]
+2026-12-29,"[{""start"": ""2026-12-29T10:00:00"", ""home"": ""GS Caltex Seoul KIXX"", ""away"": ""Incheon Heungkuk Life Pink Spiders"", ""hs"": 3, ""as"": 0}]"
+2026-12-30,"[{""start"": ""2026-12-30T10:00:00"", ""home"": ""Hwaseong IBK Altos"", ""away"": ""Daejeon Samsung Bluefangs"", ""hs"": 3, ""as"": 1}, {""start"": ""2026-12-30T10:00:00"", ""home"": ""Hwaseong IBK Altos"", ""away"": ""Daejeon KGC"", ""hs"": 3, ""as"": 1}]"
+2026-12-31,"[{""start"": ""2026-12-31T10:00:00"", ""home"": ""Suwon Hyundai E&C Hillstate"", ""away"": ""Gimcheon Korea Expressway Hi-pass"", ""hs"": null, ""as"": null}]"
+2027-01-01,"[{""start"": ""2027-01-01T07:00:00"", ""home"": ""GS Caltex Seoul KIXX"", ""away"": ""Gwangju Pepper Bank"", ""hs"": null, ""as"": null}]"
+2027-01-02,"[{""start"": ""2027-01-02T07:00:00"", ""home"": ""Hwaseong IBK Altos"", ""away"": ""Incheon Heungkuk Life Pink Spiders"", ""hs"": null, ""as"": null}]"
+2027-01-03,"[{""start"": ""2027-01-03T07:00:00"", ""home"": ""Suwon Hyundai E&C Hillstate"", ""away"": ""Daejeon Samsung Bluefangs"", ""hs"": null, ""as"": null}, {""start"": ""2027-01-03T07:00:00"", ""home"": ""Suwon Hyundai E&C Hillstate"", ""away"": ""Daejeon KGC"", ""hs"": null, ""as"": null}]"
+2027-01-04,[]
+2027-01-05,"[{""start"": ""2027-01-05T10:00:00"", ""home"": ""Gimcheon Korea Expressway Hi-pass"", ""away"": ""Gwangju Pepper Bank"", ""hs"": null, ""as"": null}]"
+2027-01-06,"[{""start"": ""2027-01-06T10:00:00"", ""home"": ""GS Caltex Seoul KIXX"", ""away"": ""Hwaseong IBK Altos"", ""hs"": null, ""as"": null}]"
+2027-01-07,"[{""start"": ""2027-01-07T10:00:00"", ""home"": ""Suwon Hyundai E&C Hillstate"", ""away"": ""Incheon Heungkuk Life Pink Spiders"", ""hs"": null, ""as"": null}]"
+2027-01-08,"[{""start"": ""2027-01-08T10:00:00"", ""home"": ""Daejeon Samsung Bluefangs"", ""away"": ""Gimcheon Korea Expressway Hi-pass"", ""hs"": null, ""as"": null}, {""start"": ""2027-01-08T10:00:00"", ""home"": ""Daejeon KGC"", ""away"": ""Gimcheon Korea Expressway Hi-pass"", ""hs"": null, ""as"": null}]"
+2027-01-09,"[{""start"": ""2027-01-09T07:00:00"", ""home"": ""Gwangju Pepper Bank"", ""away"": ""Hwaseong IBK Altos"", ""hs"": null, ""as"": null}]"
+2027-01-10,"[{""start"": ""2027-01-10T07:00:00"", ""home"": ""Suwon Hyundai E&C Hillstate"", ""away"": ""GS Caltex Seoul KIXX"", ""hs"": null, ""as"": null}]"

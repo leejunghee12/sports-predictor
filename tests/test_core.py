@@ -148,6 +148,21 @@ def test_vleague_fix_and_gaps():
     assert [(x["hs"], x["as"]) for x in r] == [(3, 2)] and not gaps
 
 
+def test_blocks_seed_and_time_budget(tmp_path, monkeypatch):
+    """시간이 다 되면 받은 것을 저장하고 멈추고, 다음 실행은 이어받는다. 저장된 기록이 없으면 seed에서 시작한다."""
+    import pytest
+    from predictor import korea
+    seed, path, calls = tmp_path / "seed.csv", tmp_path / "x.csv", []
+    seed.write_text('day,rows\nd1,[1]\n', encoding="utf-8")
+    need = {"d1": False, "d2": False, "d3": False}
+    clock = iter([0, 1, 9999])
+    monkeypatch.setattr(korea.time, "monotonic", lambda: next(clock))
+    with pytest.raises(TimeoutError):
+        korea._blocks(path, need, lambda d: calls.append(d) or [d], seed)
+    monkeypatch.setattr(korea.time, "monotonic", lambda: 0)
+    assert korea._blocks(path, need, lambda d: calls.append(d) or [d], seed) == [1, "d2", "d3"] and calls == ["d2", "d3"]
+
+
 def test_comment_never_claims_a_false_lead():
     """계수가 뒤집혀도 최근 성적이 나쁜 팀을 앞선다고 말하지 않는다."""
     from predictor import arena, engine
