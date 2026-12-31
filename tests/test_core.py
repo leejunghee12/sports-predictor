@@ -117,3 +117,42 @@ def test_korea_parsers(tmp_path, monkeypatch):
     korea.fetch_kleague(dt.date(2026, 12, 25))
     res, todo = korea.load_kleague()
     assert list(res.date.dt.strftime("%Y-%m-%d")) == ["2026-03-01", "2026-12-06"] and todo.empty
+
+
+def test_wkbl_and_vleague_parsers():
+    import datetime as dt
+    from predictor import korea
+    li = lambda i, d, x, y: (f'<li class="game-item " data-id="{i}"><strong class="game-date">{d}(일)</strong><span class="game-time-place">16:00 청주</span>'
+                             f'<dt><img src="http://x/teamlogo_01.png">\n KB스타즈 </dt><dd class="win">{x}</dd><dt><img src="http://x/teamlogo_07.png"> 신한은행</dt>\n<dd class=""> {y} </dd></li>')
+    g = korea.parse_wkbl(li("04701049", "12.27", 77, 67) + li("04701060", "01.03", 0, 0))
+    assert [(x["date"], x["season"], x["type"]) for x in g] == [("2026-12-27", 2027, "01"), ("2027-01-03", 2027, "01")]
+    assert g[0]["teams"] == [["01", "KB스타즈", 77], ["07", "신한은행", 67]]
+
+    e = lambda d, h, a, x=None, y=None: {"start": f"{d}T10:00:00", "home": h, "away": a, "hs": x, "as": y}
+    r = korea.parse_vleague("vleague_w", [
+        e("2026-12-05", "Daejeon KGC", "Hwaseong IBK Altos"), e("2026-12-05", "Daejeon Samsung Bluefangs", "Hwaseong IBK Altos", 0, 3),
+        e("2026-12-06", "Daejeon KGC", "Hwaseong IBK Altos"), e("2027-01-03", "Daejeon KGC", "Hwaseong IBK Altos"),
+        e("2027-01-03", "Daejeon Samsung Bluefangs", "Hwaseong IBK Altos")], dt.date(2026, 12, 31))
+    assert [(x["home"], x["hs"], x["as"], x["done"]) for x in r] == [("대전 정관장", 0, 3, 1), ("대전 정관장", None, None, 0)]
+
+
+def test_vleague_fix_and_gaps():
+    import datetime as dt
+    from predictor import korea
+    day, H, A = dt.date(2026, 12, 5), "서울 우리카드", "부산 OK저축은행"
+    ev = [{"start": "2026-12-05T10:00:00", "home": "Seoul Woori Card WooriWON", "away": "Ansan OK Financial Group Okman", "hs": None, "as": None}]
+    gaps = set()
+    assert korea.parse_vleague("vleague_m", ev, dt.date(2026, 12, 31), {}, gaps) == [] and gaps == {(day, H, A)}
+    gaps = set()
+    r = korea.parse_vleague("vleague_m", ev, dt.date(2026, 12, 31), korea.vleague_fix("vleague_m"), gaps)
+    assert [(x["hs"], x["as"]) for x in r] == [(3, 2)] and not gaps
+
+
+def test_comment_never_claims_a_false_lead():
+    """계수가 뒤집혀도 최근 성적이 나쁜 팀을 앞선다고 말하지 않는다."""
+    from predictor import arena, engine
+    x = {"f5": .3, "f10": .2, "elo": 1, "slow": 1, "fast": 1, "home_res": 0, "away_res": 0, "h2h": 0, "rest": 0, "starter": 0}
+    assert arena.lead(x, 1, 4)["form"] == 0 and arena.lead(x, 4, 1)["form"] == 1
+    f = {"f5": .3, "f10": .2, "elo_diff": 1, "xg_lh": .1, "xg_la": 0, "g_lh": .1, "g_la": 0, "home_res": 0, "away_res": 0, "h2h": 0, "rest_diff": 0}
+    win, loss = [(2, 0, "X", "H")] * 5, [(0, 2, "X", "H")] * 5
+    assert engine.lead(f, loss, win, 0)["form"] == 0 and engine.lead(f, win, loss, 0)["form"] == 1

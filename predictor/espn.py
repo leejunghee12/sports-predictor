@@ -38,6 +38,9 @@ SPORTS = {
     "nhl": Sport("NHL 아이스하키", "hockey/nhl", 2010, (10, 11, 12, 1, 2, 3, 4, 5, 6, 7, 8, 9), 5, (0.012, 0.04), True, 60, "분", "골", "골리"),
     "mlb": Sport("MLB 야구", "baseball/mlb", 2010, (3, 4, 5, 6, 7, 8, 9, 10, 11), 3, (0.008, 0.025), True, 9, "이닝", "점", "투수"),
     "kbl": Sport("KBL 농구", "kbl", 2005, (), 6, (0.02, 0.07), False, 40, "분", "점"),
+    "wkbl": Sport("WKBL 여자농구", "wkbl", 2017, (), 8, (0.03, 0.09), False, 40, "분", "점"),
+    "vleague_m": Sport("V리그 남자부", "vleague_m", 2024, (), 10, (0.02, 0.07), False, 5, "세트", "세트", sets=3),
+    "vleague_w": Sport("V리그 여자부", "vleague_w", 2024, (), 10, (0.02, 0.07), False, 5, "세트", "세트", sets=3),
     "nfl": Sport("NFL 미식축구", "football/nfl", 2004, (9, 10, 11, 12, 1, 2), 12, (0.04, 0.10), False, 60, "분", "점"),
 }
 
@@ -95,8 +98,8 @@ def parse(ev):
 
 def fetch(code, today=None):
     """처음에는 전체, 이후에는 지난달~다음 달만 다시 받는다."""
-    if code == "kbl":
-        return korea.fetch_kbl(today)
+    if code in korea.FETCH:
+        return korea.FETCH[code](today)
     sp, today = SPORTS[code], today or dt.date.today()
     path = RAW / f"games_{code}.csv"
     now = today.year * 12 + today.month - 1
@@ -141,13 +144,13 @@ def load(code):
     if code in SPORTS:
         d = pd.read_csv(RAW / f"games_{code}.csv", dtype={"id": str, "hid": str, "aid": str}, keep_default_na=False, na_values={"hs": [""], "as": [""]})
         d["start"] = pd.to_datetime(d["start"], utc=True, format="ISO8601")
-        d["day"] = (d["start"] + pd.Timedelta(hours=9 if code == "kbl" else -5)).dt.tz_localize(None).dt.normalize()
+        d["day"] = (d["start"] + pd.Timedelta(hours=9 if code in korea.FETCH else -5)).dt.tz_localize(None).dt.normalize()
         # 연고 이전·개명은 팀 ID로 이어 붙이고 가장 최근 이름을 쓴다
         names = dict(zip(pd.concat([d.hid, d.aid]), pd.concat([d.home, d.away])))
         names.update(zip(d.hid, d.home))
         d["home"], d["away"] = d.hid.map(names), d.aid.map(names)
         n = pd.concat([d.home, d.away]).value_counts()
-        real = set(n[n >= 40].index)  # 올스타전 등 임시 팀 제외
+        real = set(n[n >= (5 if code in korea.VLEAGUE else 40)].index)  # 올스타전 등 임시 팀 제외
         d = d[d.home.isin(real) & d.away.isin(real)]
     else:
         d = pd.read_csv(CUSTOM / f"{code}.csv", keep_default_na=False, na_values={"hs": [""], "as": [""]})

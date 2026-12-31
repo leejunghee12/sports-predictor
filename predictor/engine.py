@@ -45,8 +45,16 @@ def predict_match(bundle, fx, ctx=None):
         "drivers": drivers, "elo": [h.elo, a.elo], "form": [form_text(h.log), form_text(a.log)],
         "recent": [list(h.log), list(a.log)], "rest": [f["rest_h"], f["rest_a"]], "ctx": ctx,
     }
-    out["variables"], out["comment"] = variables(out), comment(out)
+    out["variables"], out["comment"] = variables(out), comment(out, lead(f, h.log, a.log, float(np.log(lg[0] / lg[1]))))
     return out
+
+
+def lead(f, hl, al, adv):
+    """요소별로 실제 기록이 앞선 쪽(+ 홈, - 원정, 0 엇갈림). 계수 방향만 보고 사실과 다른 멘트를 하지 않기 위한 값."""
+    pts = lambda g: sum(3 * (x > y) + (x == y) for x, y, *_ in g)
+    r = np.sign([f["f5"], f["f10"], pts(hl) - pts(al)])
+    return {"elo": f["elo_diff"], "rating": f["xg_lh"] - f["xg_la"] + f["g_lh"] - f["g_la"] - 2 * adv, "form": r[0] if (r == r[0]).all() else 0,
+            "venue": f["home_res"] - f["away_res"], "h2h": f["h2h"], "schedule": f["rest_diff"], "change": 0}
 
 
 def variables(o):
@@ -70,7 +78,7 @@ def variables(o):
     return v
 
 
-def comment(o):
+def comment(o, ld):
     H, A, p = o["home_ko"], o["away_ko"], o["p"]
     k = int(np.argmax(p))
     gap = abs(p[0] - p[2])
@@ -85,8 +93,8 @@ def comment(o):
         s.append(f"최근 5경기 {josa(H, '은는')} {o['form'][0]}, {josa(A, '은는')} {o['form'][1]}를 기록했습니다.")
     sign = 1 if p[0] >= p[2] else -1
     fav, dog = (H, A) if sign > 0 else (A, H)
-    pro = next((g for g, c in o["drivers"] if c * sign >= 0.03), None)
-    con = next((g for g, c in o["drivers"] if c * sign <= -0.03), None)
+    pro = next((g for g, c in o["drivers"] if c * sign >= 0.03 and ld[g] * sign > 0), None)
+    con = next((g for g, c in o["drivers"] if c * sign <= -0.03 and ld[g] * sign < 0), None)
     if pro:
         s.append(f"{GROUP_KO[pro]}에서 {josa(fav, '이가')} 앞서는 점이 가장 큰 근거입니다.")
     elif sign > 0:

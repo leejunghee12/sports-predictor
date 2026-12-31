@@ -190,6 +190,13 @@ def cmd_live(a):
           f"  예상 최종 {r['score'][0]}-{r['score'][1]}")
 
 
+def _train(c):
+    try:
+        return arena.train(c)
+    except (OSError, ValueError) as e:  # 한 종목의 자료가 모자라도 나머지는 갱신한다
+        return e
+
+
 def cmd_games_train(a):
     codes = a.sports or list(espn.all_sports())
     for c in list(codes):
@@ -201,7 +208,10 @@ def cmd_games_train(a):
             print(f"::warning::{c} 수집 실패, 이번에는 건너뜁니다: {e!r}")
             codes.remove(c)
     out = json.loads(arena.METRICS.read_text()) if arena.METRICS.exists() else {}
-    for c, r in zip(codes, Parallel(n_jobs=max(1, (os.cpu_count() or 2) - 1))(delayed(arena.train)(c) for c in codes)):
+    for c, r in zip(codes, Parallel(n_jobs=max(1, (os.cpu_count() or 2) - 1))(delayed(_train)(c) for c in codes)):
+        if isinstance(r, Exception):
+            print(f"::warning::{c} 학습을 건너뜁니다: {r}")
+            continue
         if c in out and r["through"] < out[c]["through"]:
             raise SystemExit(f"중단: {c} 자료가 기존보다 오래됐습니다.")
         out[c] = r
@@ -268,6 +278,7 @@ def games_payload():
             rv["rows"] = [{"start": r["start"], "home_ko": game_ko(r["home"]), "away_ko": game_ko(r["away"]),
                            **{k: r[k] for k in ("score", "actual", "p", "hit")}} for r in rv["rows"][:60]]
         out[c] = {"name": sp.ko, "count": sp.count, "length": sp.length, "unit": sp.unit, "pt": sp.pt, "sets": sp.sets, "starter": sp.starter,
+                  "gaps": json.loads(g.read_text(encoding="utf-8")) if (g := espn.RAW / f"gaps_{c}.json").exists() else [],
                   "has_inj": (espn.RAW / f"injuries_{c}.json").exists(),
                   "sd": mdl.sd, "disp": mdl.disp, "through": met[c]["through"], "matches": ps[:80], "metrics": b, "review": rv}
     return out, idle

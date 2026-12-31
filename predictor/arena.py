@@ -208,14 +208,17 @@ def metrics(p, y):
     return {"n": int(len(y)), "acc": float((p.argmax(1) == y).mean()), "logloss": logloss(p, y)}
 
 
-def backtest(f, tests=6, seed=0):
-    """시즌별 전진 검증. 한 시즌을 그 이전 시즌만으로 학습해 예측한다."""
+def backtest(f, tests=6, seed=0, own=None):
+    """시즌별 전진 검증. 한 시즌을 그 이전 시즌만으로 학습해 예측한다. own을 주면 채점은 그 종목만 한다."""
     ss = sorted(f.season.unique())
-    f = f[f.season > ss[0]]
+    if own is None:
+        f = f[f.season > ss[0]]
+    else:  # 자료가 두세 시즌뿐인 종목: 첫 4주만 버리고 둘째 시즌부터 채점
+        f, ss = f[f.day >= f.day.min() + pd.Timedelta(days=28)], ss[:1] * 2 + ss
     out = []
     for s in [s for s in ss[3:] if s in ss[-tests:]]:
         rng = np.random.default_rng([seed, int(s)])
-        te = f[(f.season == s) & (f.hs != f.as_)].reset_index(drop=True)
+        te = f[(f.season == s) & (f.hs != f.as_) & (True if own is None else f.code == own)].reset_index(drop=True)
         tr = f[f.season < s]
         mdl, y = Model().fit(tr), (te.hs < te.as_).to_numpy(int)
         p, h, a = mdl.predict(te)
@@ -268,12 +271,21 @@ def predict(code, sp, mdl, st, todo, inj):
         o = {"sport": code, "id": m.id, "start": m.start.isoformat(), "season": int(m.season), "home": m.home, "away": m.away,
              "home_ko": ko(m.home), "away_ko": ko(m.away), "p": float(p[i, 0]), "z": float(norm.ppf(np.clip(p[i, 0], 0.001, 0.999))), "h": float(h[i]), "a": float(a[i]),
              "score": score(sp, p[i, 0], h[i], a[i], mdl.disp), "drivers": dr, "starters": [m.hp, m.ap] if sp.starter else None,
+             "lead": lead(rows[i], *(sum(x > y for x, y in st.t[t].log) if t in st.t else 0 for t in (m.home, m.away))),
              "form": [form(st.t[t].log) if t in st.t and st.t[t].log else "기록 없음" for t in (m.home, m.away)],
              "b2b": [int(x.b2b_h[i]), int(x.b2b_a[i])], "post": int(m.post),
              "inj": [[j for j in inj.get(t, []) if j["status"] != "Active"] for t in (m.home, m.away)]}
         o["comment"] = comment(sp, o)
+        del o["lead"]
         out.append(o)
     return out
+
+
+def lead(x, wh, wa):
+    """요소별로 실제 기록이 앞선 쪽(+ 홈, - 원정, 0 엇갈림). 계수 방향만 보고 사실과 다른 멘트를 하지 않기 위한 값."""
+    f = np.sign([x["f5"], x["f10"], wh - wa])
+    return {"elo": x["elo"], "rating": x["slow"] + x["fast"], "form": f[0] if (f == f[0]).all() else 0,
+            "venue": x["home_res"] - x["away_res"], "h2h": x["h2h"], "schedule": x["rest"], "starter": x["starter"]}
 
 
 def comment(sp, o):
@@ -283,7 +295,7 @@ def comment(sp, o):
     s.append(f"승리 확률 {H} {p:.0%}, {A} {1-p:.0%}로 " + ("박빙입니다." if q < 0.54 else
              f"{josa(fav, '이가')} {'확실한 우세' if q >= 0.7 else '우세' if q >= 0.6 else '근소한 우세'}입니다."))
     s.append(f"최근 5경기 {josa(H, '은는')} {o['form'][0]}, {josa(A, '은는')} {o['form'][1]}입니다.")
-    pro = next((g for g, c in o["drivers"] if c * sg > 0.15 * (0.2 if sp.count else 1)), None)
+    pro = next((g for g, c in o["drivers"] if c * sg > 0.15 * (0.2 if sp.count else 1) and o["lead"][g] * sg > 0), None)
     if pro:
         s.append(f"{GROUP_KO[pro]}에서 {josa(fav, '이가')} 앞서는 점이 가장 큰 근거입니다.")
     elif sg > 0:
@@ -308,16 +320,22 @@ def now():
     return pd.Timestamp.now("UTC")
 
 
+POOL = {"vleague_m": "vleague_w", "vleague_w": "vleague_m"}  # 두 시즌뿐이라 팀 평점은 따로, 계수는 남녀 경기를 합쳐 학습
+
+
 def train(code):
     """학습 결과를 저장하고 검증 성적을 돌려준다."""
     sp = espn.all_sports()[code]
     res, _ = espn.load(code)
-    if len(res) < 200:
-        raise ValueError(f"{code}: 끝난 경기가 {len(res)}개뿐입니다. 200경기 이상 필요합니다.")
+    if len(res) < (120 if code in POOL else 200):
+        raise ValueError(f"{code}: 끝난 경기가 {len(res)}개뿐이라 학습하기에 부족합니다.")
     f, st = build(res, sp)
+    if code in POOL:
+        g, _ = build(espn.load(POOL[code])[0], sp)
+        f = pd.concat([f.assign(code=code), g.assign(code=POOL[code])]).sort_values(["start", "id"]).reset_index(drop=True)
     mdl = Model().fit(f)
     (espn.RAW / f"bundle_{code}.pkl").write_bytes(pickle.dumps((mdl, st)))
-    return {"through": res.start.max().isoformat(), "backtest": backtest(f)}
+    return {"through": res.start.max().isoformat(), "backtest": backtest(f, own=code if code in POOL else None)}
 
 
 def upcoming(code, days):
