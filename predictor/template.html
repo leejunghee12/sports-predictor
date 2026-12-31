@@ -38,7 +38,7 @@ ul{list-style:none;margin:0 0 12px;padding:0}#abs li{display:flex;justify-conten
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th{font-size:14px;color:var(--mut);font-weight:600}
 .figs{display:flex;flex-wrap:wrap;gap:16px 48px;margin:18px 0 28px}.figs .big{font-size:46px}.figs span{font-size:14px;color:var(--mut)}
 svg text{fill:var(--ink);font-size:13px}
-@media(max-width:600px){table{font-size:13px}.row{grid-template-columns:7.4em minmax(0,1fr) 4.2em;font-size:14px}}
+@media(max-width:600px){.duel{gap:8px}.duel .big:not(.sc){font-size:16px;overflow-wrap:anywhere}table{font-size:13px}.row{grid-template-columns:7.4em minmax(0,1fr) 4.2em;font-size:14px}}
 #pitch option{background:#1a1a1a;color:#fff}</style></head><body>
 <section class="band" id="pitch"><svg id="lines" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M600 0V500M0 110H150V390H0M1200 110H1050V390H1200M0 190H55V310H0M1200 190H1145V310H1200M150 200a62 62 0 0 1 0 100M1050 200a62 62 0 0 0 0 100"/><circle cx="600" cy="250" r="105"/></svg>
 <div class="in"><div class="top"><h1>스포츠 승부 예측판</h1><div class="sel"><select id="sp" aria-label="종목"></select><select id="lg" aria-label="리그"></select><select id="mt" aria-label="경기"></select></div></div>
@@ -61,7 +61,7 @@ svg text{fill:var(--ink);font-size:13px}
 <label class="rd">홈 퇴장<input type="number" id="rh" min="0" max="4" value="0"></label><label class="rd">원정 퇴장<input type="number" id="ra" min="0" max="4" value="0"></label></div><div id="lv"></div></div></div></section>
 <section class="band" id="ms"><h2 id="ph"></h2><p id="pp"></p><div class="figs" id="figs"></div>
 <div class="g"><div><h3>어떤 요소가 실제로 예측에 기여했나</h3><p class="mut">해당 정보를 뒤섞었을 때 늘어난 로그손실(×1000). 클수록 중요</p><div id="imp"></div><p class="mut" id="in2"></p></div>
-<div><h3>확률을 믿어도 되나</h3><p class="mut">예측 확률과 실제 발생 비율. 점이 대각선에 가까울수록 정확</p><svg id="cal" width="100%" height="270" role="img" aria-label="예측 확률 대비 실제 비율"></svg></div></div></section>
+<div id="calb"><h3>확률을 믿어도 되나</h3><p class="mut">예측 확률과 실제 발생 비율. 점이 대각선에 가까울수록 정확</p><svg id="cal" width="100%" height="270" role="img" aria-label="예측 확률 대비 실제 비율"></svg></div></div></section>
 <section class="band soft" id="rv"><h2>예측과 실제 결과 비교</h2><p id="rp"></p><div class="scroll"><table><thead><tr><th>날짜</th><th>경기</th><th>예상</th><th>실제</th><th>승/무/패</th><th>판정</th></tr></thead><tbody id="rt"></tbody></table></div><button id="more" style="margin-top:14px">전체 보기</button></section>
 <section class="band"><p class="mut" id="ft"></p></section>
 <script>{
@@ -140,7 +140,7 @@ function sport(){const c=$('sp').value,g=G(),s=soc();abs=[];all=false;$('pitch')
  $('mn').max=s?90:g.length;$('mn').value=Math.round((s?90:g.length)*.66);for(const i of['lh','la'])$(i).max=s?15:g.sets?g.sets:250;$('lh').value=s||g.count||g.sets?0:70;$('la').value=s||g.count||g.sets?1:74;if(c=='nfl'){$('lh').value=14;$('la').value=17}
  list();const m=s?X().metrics:g.metrics,R=s?X().review:g.review;$('ms').hidden=!m;
  if(m){$('ph').textContent=`${m.model.n.toLocaleString()}경기 검증에서 ${pc(m.model.acc,1)}를 맞혔습니다`;
- $('pp').textContent=s?`각 시즌을 그 이전 자료만으로 예측한 성적입니다. ${!m.same_matches?'배당 자료가 없어 시장과는 비교하지 못했습니다. 베팅 근거로 쓰지 마세요.':`배당이 있는 같은 경기에서 배당 시장의 적중률은 ${pc(m.same_matches.market.acc,1)}, 모델은 ${pc(m.same_matches.model.acc,1)}로 시장보다 아직 낮습니다. 베팅 수익을 기대할 근거가 되지 않습니다.`}`:`각 시즌을 그 이전 시즌 자료로 학습해 예측한 성적입니다. 점수 차는 평균 ${m.margin_mae.toFixed(1)}${g.pt} 빗나갔습니다. ${m.model.n<200?`검증 경기가 ${m.model.n}개뿐이라 실제 적중률은 이보다 ${Math.round(196*Math.sqrt(m.model.acc*(1-m.model.acc)/m.model.n))}%p쯤 높거나 낮을 수 있습니다. `:''}이 종목은 배당 자료가 없어 시장과 비교하지 못했습니다. 베팅 근거로 쓰지 마세요.`;
+ $('calb').hidden=!(m.calibration||[]).length;$('pp').textContent=s?`각 시즌을 그 이전 자료만으로 예측한 성적입니다. ${!m.same_matches?'배당 자료가 없어 시장과는 비교하지 못했습니다. 베팅 근거로 쓰지 마세요.':`배당이 있는 같은 경기에서 배당 시장의 적중률은 ${pc(m.same_matches.market.acc,1)}, 모델은 ${pc(m.same_matches.model.acc,1)}로 시장보다 아직 낮습니다. 베팅 수익을 기대할 근거가 되지 않습니다.`}`:`각 시즌을 그 이전 시즌 자료로 학습해 예측한 성적입니다. 점수 차는 평균 ${m.margin_mae.toFixed(1)}${g.pt} 빗나갔습니다. ${m.model.n<200?`검증 경기가 ${m.model.n}개뿐이라 실제 적중률은 이보다 ${Math.round(196*Math.sqrt(m.model.acc*(1-m.model.acc)/m.model.n))}%p쯤 높거나 낮을 수 있습니다. `:''}이 종목은 배당 자료가 없어 시장과 비교하지 못했습니다. 베팅 근거로 쓰지 마세요.`;
  $('figs').innerHTML=[[pc(m.baseline.acc,1),'항상 홈 승을 고를 때'],...m.confidence.filter(c=>c.min>=.5&&c.n>=30).map(c=>[pc(c.acc,1),`확률 ${pc(c.min)} 이상인 ${c.n.toLocaleString()}경기`]),...(s?[[pc(m.model.exact,1),'정확한 스코어 적중']]:[])].map(([a,b])=>`<div><div class="big">${a}</div><span>${b}</span></div>`).join('');
  const im=Object.entries(m.importance).filter(([k])=>s||k!='starter'||g.starter).sort((a,b)=>b[1]-a[1]);$('imp').innerHTML=im.map(([k,v])=>row((s?D.names:D.game_names)[k],Math.max(0,v/im[0][1]*100),(v*1000).toFixed(1).replace('-0.0','0.0'))).join('');
  $('in2').textContent=s?'결장·선발·전술·날씨·감독 교체는 데이터가 없어 측정하지 못했습니다. 휴식일은 리그 경기만으로 계산해 컵대회 피로가 빠져 있습니다.':'팀 전력과 공격·수비 효율은 서로 겹치는 정보라 둘을 묶어 보는 편이 정확합니다. 결장·전술·감독 교체는 측정하지 못했습니다.';calD=m.calibration;cal()}
